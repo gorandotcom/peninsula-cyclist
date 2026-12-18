@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Peninsula Cyclist</title>
-<meta name="claude:search" content="A road cycling website for the SF Peninsula and South Bay: a weekly group ride calendar, classic climbs and loops filtered by difficulty, local bike shops, cafés and clubs, sponsored ad spaces, and an Advertise section with sponsor packages. It opens on an illustrated golden-hour poster of foggy ridges, redwoods on Skyline, golden hills and a rider on switchbacks, in sky blue, gold and poppy orange. A local cycling club or ride guide site.">
+<meta name="claude:search" content="A road cycling website for the SF Peninsula and South Bay: a weekly group ride calendar, classic climbs and loops filtered by difficulty, local bike shops, cafés and clubs, a ride essentials gear list, sponsored ad spaces, and an Advertise section with sponsor packages and prices. It opens on an illustrated golden-hour poster of foggy ridges, redwoods on Skyline, golden hills and a rider on switchbacks, in sky blue, gold and poppy orange. A local cycling club or ride guide site.">
 <meta name="description" content="Group rides, classic climbs, and community for road cyclists on the SF Peninsula and South Bay: Palo Alto, Los Altos, Woodside, Portola Valley, and beyond.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +171,15 @@ nav a:hover{background:var(--card)}
 .place.featured{outline:3px solid var(--poppy);outline-offset:-3px}
 .place.featured h4::after{content:"Featured";font:600 12px Barlow,sans-serif;background:var(--poppy);color:#1a0a02;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
 
+/* Gear */
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.item{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.item h3{font-size:26px}
+.item p{margin:0;font-size:16px;flex:1}
+.item a{align-self:flex-start;margin-top:8px;font-weight:600;color:var(--poppy-ink)}
+.disclose{margin-top:20px;font-size:14px;color:var(--muted)}
+.mk{color:#10223a;font-weight:600}
+
 /* About */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .about p{font-size:18px;max-width:60ch}
@@ -213,6 +222,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   .btn{transition:none}
 }
 </style>
+<script data-goatcounter="https://peninsulacyclist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -227,6 +237,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <a href="#rides">Rides</a>
       <a href="#routes">Routes</a>
       <a href="#community">Community</a>
+      <a href="#gear">Gear</a>
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
     </nav>
@@ -508,6 +519,48 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   </div>
 </section>
 
+<section class="band" id="gear">
+  <div class="in">
+    <div class="head">
+      <h2>Ride essentials</h2>
+      <p>What to bring for Peninsula conditions: fog on Skyline, dark redwood climbs, and long stretches between refills on the coast.</p>
+    </div>
+    <div class="gear">
+      <article class="item">
+        <h3>Front and rear lights</h3>
+        <p>Fog rolls over Skyline quickly, and the redwood stretches of Old La Honda and Kings Mountain stay dim even at midday. Daytime-bright lights help drivers see you.</p>
+        <a class="gear-link" data-q="bike front and rear light set daytime" href="https://www.amazon.com/s?k=bike+front+and+rear+light+set+daytime" target="_blank" rel="sponsored noopener">Shop options</a>
+      </article>
+      <article class="item">
+        <h3>Packable wind vest</h3>
+        <p>Skyline and the coast are often much colder and damper than the valley floor. A vest in your pocket makes long descents bearable.</p>
+        <a class="gear-link" data-q="packable cycling wind vest" href="https://www.amazon.com/s?k=packable+cycling+wind+vest" target="_blank" rel="sponsored noopener">Shop options</a>
+      </article>
+      <article class="item">
+        <h3>Arm and knee warmers</h3>
+        <p>The Morning Ride rolls at 6:10 AM. Warmers let you start warm and strip down as the sun climbs.</p>
+        <a class="gear-link" data-q="cycling arm warmers" href="https://www.amazon.com/s?k=cycling+arm+warmers" target="_blank" rel="sponsored noopener">Shop options</a>
+      </article>
+      <article class="item">
+        <h3>Flat repair kit</h3>
+        <p>Spare tube, tire levers and a CO2 inflator or mini pump. Some climbs and coast roads have no cell signal and no shop nearby.</p>
+        <a class="gear-link" data-q="bike saddle bag repair kit tube levers co2" href="https://www.amazon.com/s?k=bike+saddle+bag+repair+kit+tube+levers+co2" target="_blank" rel="sponsored noopener">Shop options</a>
+      </article>
+      <article class="item">
+        <h3>Two bottles and cages</h3>
+        <p>Refill stops are few on the big coast loops. Carry two bottles, and top up where you can, like the La Honda Store.</p>
+        <a class="gear-link" data-q="bike water bottle cage set" href="https://www.amazon.com/s?k=bike+water+bottle+cage+set" target="_blank" rel="sponsored noopener">Shop options</a>
+      </article>
+      <article class="item">
+        <h3>GPS bike computer</h3>
+        <p>Load a route and stop guessing at turns on the Los Altos Hills Tour or the Big Coast Loop.</p>
+        <a class="gear-link" data-q="gps bike computer navigation" href="https://www.amazon.com/s?k=gps+bike+computer+navigation" target="_blank" rel="sponsored noopener">Shop options</a>
+      </article>
+    </div>
+    <p class="disclose">Some links on this page are affiliate links. If you buy through them, Peninsula Cyclist may earn a small commission at no extra cost to you.</p>
+  </div>
+</section>
+
 <div class="adband">
   <aside class="ad" data-slot="community" aria-label="Advertisement">
     <span class="tag">Sponsored</span>
@@ -556,7 +609,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       </article>
     </div>
     <div class="reach">
-      <span>All sponsored content is clearly labeled.</span>
+      <span>New sponsors get their first month free. All sponsored content is clearly labeled. <a class="mk" href="media-kit.html">See the media kit</a></span>
       <a class="btn" data-mail="Advertising" href="#advertise">Get in touch</a>
     </div>
     <div class="tip" id="tip" hidden>
@@ -597,7 +650,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
     </nav>
-    <small>Built for riders on the SF Peninsula &amp; South Bay.</small>
+    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · <a data-mail="Hello" href="#advertise">Contact</a></small>
   </div>
 </footer>
 
@@ -608,18 +661,23 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
    adSlots:   AdSense ad unit ids for each Sponsored space (leave "" to keep the "Advertise here" box)
    tipUrl:    a Buy Me a Coffee / Ko-fi / Stripe link (leave "" to hide the tip box)
    prices:    shown on the sponsor packages (leave "" to show "Rates on request")
+   amazonTag: Amazon Associates tracking id; added to the Ride essentials links so purchases earn a commission
 */
 const MONEY = {
-  email: "",
+  email: "goran650@gmail.com",
   adsense: "",
   adSlots: { rides: "", community: "" },
   tipUrl: "",
-  prices: { sponsor: "", featured: "", banner: "" }
+  prices: { sponsor: "$75 / month", featured: "$25 / month", banner: "$50 / month" },
+  amazonTag: ""   // your Amazon Associates tag, e.g. "peninsulacyc-20"
 };
 {
   const M = MONEY;
   document.querySelectorAll('[data-mail]').forEach(a => {
     a.href = 'mailto:' + encodeURIComponent(M.email).replace('%40','@') + '?subject=' + encodeURIComponent(a.dataset.mail + ' on Peninsula Cyclist');
+  });
+  if (M.amazonTag) document.querySelectorAll('.gear-link').forEach(a => {
+    a.href = 'https://www.amazon.com/s?k=' + encodeURIComponent(a.dataset.q) + '&tag=' + encodeURIComponent(M.amazonTag);
   });
   document.querySelectorAll('[data-price]').forEach(el => {
     const v = M.prices[el.dataset.price];
