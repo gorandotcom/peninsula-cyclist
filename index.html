@@ -114,6 +114,15 @@ nav a:hover{background:var(--card)}
 .br .t{height:26px;background:var(--line);border-radius:6px;overflow:hidden}
 .br .f{height:100%;background:var(--blue-2);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
 .br small{display:block;color:var(--muted);font-size:13px}
+.br.on .f{background:var(--poppy);color:#1a0a02}
+.br.on>div:first-child{font-weight:600}
+.thisweek{margin-top:18px;background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.thisweek h4{font-size:22px}
+.wr{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.wr b{font-family:"Barlow Condensed",sans-serif;font-size:19px}
+.wr strong{display:block}
+.wr span{color:var(--muted);font-size:15px}
+.wr a{font-weight:600;color:var(--poppy-ink);font-size:15px}
 
 /* Routes */
 .routes{background:var(--blue);color:#fff}
@@ -340,9 +349,9 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
 
     <div class="week" aria-label="Weekly group ride calendar">
       <div class="day"><b>Mon</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
-      <div class="day"><b>Tue</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
+      <div class="day"><b>Tue</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" id="chip-tue" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
       <div class="day"><b>Wed</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-valley" href="#valley">Valley Ride<span>6:00 PM (DST)</span></a></div>
-      <div class="day"><b>Thu</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
+      <div class="day"><b>Thu</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" id="chip-thu" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
       <div class="day"><b>Fri</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
       <div class="day"><b>Sat</b><a class="chip c-spectrum" href="#spectrum">Spectrum Ride<span>9:00 AM</span></a><a class="chip c-roasters" href="#roasters">Roasters Ride<span>9:00 AM · Marin</span></a></div>
       <div class="day"><b>Sun</b><span class="none">No group ride listed. Pick a route below.</span></div>
@@ -383,15 +392,20 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
             <h3>The Noon Ride</h3>
             <p class="where">Alto Velo · Page Mill &amp; Old Page Mill Rd, Palo Alto</p>
             <p>A brisk lunchtime loop back to Page Mill and Foothill, with longer options Tue–Thu and several sprint points along the way. The route varies by day.</p>
+            <div class="thisweek" id="noon-week">
+              <h4>This week's Tue &amp; Thu routes</h4>
+              <div class="wr"><b>Tue</b><div><span>Not announced yet. Routes are posted on the Noon Ride Strava club and Facebook group.</span></div></div>
+              <div class="wr"><b>Thu</b><div><span>Not announced yet.</span></div></div>
+            </div>
           </div>
           <div class="bars" aria-label="Noon Ride route options by distance">
-            <div class="br"><div>Corte Madera<small>~1,642 ft gain</small></div><div class="t"><div class="f" style="width:71.5%">27.4 mi</div></div></div>
-            <div class="br"><div>3 Hills<small>~1,596 ft gain</small></div><div class="t"><div class="f" style="width:70.8%">27.1 mi</div></div></div>
-            <div class="br"><div>Reverse Double Alpine<small>~1,665 ft gain</small></div><div class="t"><div class="f" style="width:74.7%">28.6 mi</div></div></div>
-            <div class="br"><div>Double Sandhill<small>~1,913 ft gain</small></div><div class="t"><div class="f" style="width:80.7%">30.9 mi</div></div></div>
-            <div class="br"><div>Godetia and Cañada<small>~1,877 ft gain</small></div><div class="t"><div class="f" style="width:84.6%">32.4 mi</div></div></div>
-            <div class="br"><div>Cañada and 92<small>~2,109 ft gain</small></div><div class="t"><div class="f" style="width:89.6%">34.3 mi</div></div></div>
-            <div class="br"><div>The Long Route<small>~1,895 ft gain</small></div><div class="t"><div class="f" style="width:100%">38.3 mi</div></div></div>
+            <div class="br" data-route="Corte Madera"><div>Corte Madera<small>~1,642 ft gain</small></div><div class="t"><div class="f" style="width:71.5%">27.4 mi</div></div></div>
+            <div class="br" data-route="3 Hills"><div>3 Hills<small>~1,596 ft gain</small></div><div class="t"><div class="f" style="width:70.8%">27.1 mi</div></div></div>
+            <div class="br" data-route="Reverse Double Alpine"><div>Reverse Double Alpine<small>~1,665 ft gain</small></div><div class="t"><div class="f" style="width:74.7%">28.6 mi</div></div></div>
+            <div class="br" data-route="Double Sandhill"><div>Double Sandhill<small>~1,913 ft gain</small></div><div class="t"><div class="f" style="width:80.7%">30.9 mi</div></div></div>
+            <div class="br" data-route="Godetia and Cañada"><div>Godetia and Cañada<small>~1,877 ft gain</small></div><div class="t"><div class="f" style="width:84.6%">32.4 mi</div></div></div>
+            <div class="br" data-route="Cañada and 92"><div>Cañada and 92<small>~2,109 ft gain</small></div><div class="t"><div class="f" style="width:89.6%">34.3 mi</div></div></div>
+            <div class="br" data-route="The Long Route"><div>The Long Route<small>~1,895 ft gain</small></div><div class="t"><div class="f" style="width:100%">38.3 mi</div></div></div>
           </div>
         </div>
       </article>
@@ -654,6 +668,50 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   </div>
 </footer>
 
+<script>
+/* ===== Noon Ride: this week's Tuesday & Thursday routes =====
+   Update each week from the club's Strava / Facebook announcement.
+   date: YYYY-MM-DD. route: name as announced (matching a name in the
+   route list highlights its bar). miles, gain, link: optional. */
+const NOON_WEEK = [
+  { day: "Tue", date: "2026-12-22", route: "", miles: "", gain: "", link: "", note: "" },
+  { day: "Thu", date: "2026-12-24", route: "", miles: "", gain: "", link: "", note: "" }
+];
+{
+  const d = new Date();
+  const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const fmt = iso => { const [y, m, dd] = iso.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+  const box = document.getElementById('noon-week');
+  const rows = NOON_WEEK.filter(r => r.date >= today);
+  if (box && rows.length) {
+    box.querySelectorAll('.wr').forEach(el => el.remove());
+    rows.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'wr';
+      const b = document.createElement('b');
+      b.textContent = r.day + ' ' + fmt(r.date);
+      const info = document.createElement('div');
+      if (r.route) {
+        const name = document.createElement('strong');
+        name.textContent = r.route;
+        info.appendChild(name);
+        const stats = [r.miles && r.miles + ' mi', r.gain && '~' + r.gain + ' ft gain', r.note].filter(Boolean).join(' · ');
+        if (stats) { const sp = document.createElement('span'); sp.textContent = stats + ' '; info.appendChild(sp); }
+        if (r.link) { const a = document.createElement('a'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View route'; info.appendChild(a); }
+        document.querySelectorAll('.br[data-route]').forEach(bar => { if (bar.dataset.route.toLowerCase() === r.route.toLowerCase()) bar.classList.add('on'); });
+        const chip = document.getElementById('chip-' + r.day.toLowerCase());
+        if (chip) chip.querySelector('span').textContent = '12:00 PM · ' + r.route;
+      } else {
+        const sp = document.createElement('span');
+        sp.textContent = 'Not announced yet. Routes are posted on the Noon Ride Strava club and Facebook group.';
+        info.appendChild(sp);
+      }
+      row.append(b, info);
+      box.appendChild(row);
+    });
+  }
+}
+</script>
 <script>
 /* ===== Money settings: fill these in =====
    email:     where sponsor inquiries go
