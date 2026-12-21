@@ -122,6 +122,9 @@ nav a:hover{background:var(--card)}
 .br.on>div:first-child{font-weight:600}
 .thisweek{margin-top:18px;background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
 .thisweek h4{font-size:22px}
+.noon-tip{margin:12px 0 0;font-size:15px}
+.noon-tip a{font-weight:600}
+[data-tip][hidden]{display:none!important}
 .wr{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:baseline}
 .wr b{font-family:"Barlow Condensed",sans-serif;font-size:19px}
 .wr strong{display:block}
@@ -255,6 +258,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <a href="#gear">Gear</a>
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
+      <a href="#advertise" data-tip target="_blank" rel="noopener" hidden>☕ Coffee</a>
     </nav>
   </div>
 </header>
@@ -403,6 +407,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
               <div class="wr"><b>Tue</b><div><span>Not announced yet. Routes are posted on the Noon Ride Strava club and Facebook group.</span></div></div>
               <div class="wr"><b>Thu</b><div><span>Not announced yet.</span></div></div>
             </div>
+            <p class="noon-tip" data-tip-wrap hidden>Ride the Noon Ride often? These weekly routes are kept up to date for free. <a href="#advertise" data-tip target="_blank" rel="noopener">☕ Buy us a coffee</a></p>
           </div>
           <div class="bars" aria-label="Noon Ride route options by distance">
             <div class="br" data-route="Corte Madera"><div><a href="https://www.strava.com/routes/13893676" target="_blank" rel="noopener">Corte Madera</a><small>~1,642 ft gain</small></div><div class="t"><div class="f" style="width:71.5%">27.4 mi</div></div></div>
@@ -645,7 +650,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
     </div>
     <div class="tip" id="tip" hidden>
       <p>Ride these routes often? Help keep Peninsula Cyclist free.</p>
-      <a class="btn" id="tip-link" href="#advertise" target="_blank" rel="noopener">Buy us a coffee</a>
+      <a class="btn" id="tip-link" data-tip href="#advertise" target="_blank" rel="noopener">Buy us a coffee</a>
     </div>
   </div>
 </section>
@@ -760,7 +765,8 @@ const MONEY = {
     if (v) el.textContent = v;
   });
   if (M.tipUrl) {
-    document.getElementById('tip-link').href = M.tipUrl;
+    document.querySelectorAll('[data-tip]').forEach(a => { a.href = M.tipUrl; a.hidden = false; });
+    document.querySelectorAll('[data-tip-wrap]').forEach(el => el.hidden = false);
     document.getElementById('tip').hidden = false;
   }
   if (M.adsense) {
