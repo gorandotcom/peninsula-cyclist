@@ -672,7 +672,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
 /* ===== Noon Ride: this week's Tuesday & Thursday routes =====
    Update each week from the club's Strava / Facebook announcement.
    date: YYYY-MM-DD. route: name as announced (matching a name in the
-   route list highlights its bar). miles, gain, link: optional. */
+   route list highlights its bar). miles, gain, link: optional. post: link to the club announcement. */
 const NOON_WEEK = [
   { day: "Tue", date: "2026-12-22", route: "", miles: "", gain: "", link: "", note: "" },
   { day: "Thu", date: "2026-12-24", route: "", miles: "", gain: "", link: "", note: "" }
@@ -698,6 +698,7 @@ const NOON_WEEK = [
         const stats = [r.miles && r.miles + ' mi', r.gain && '~' + r.gain + ' ft gain', r.note].filter(Boolean).join(' · ');
         if (stats) { const sp = document.createElement('span'); sp.textContent = stats + ' '; info.appendChild(sp); }
         if (r.link) { const a = document.createElement('a'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View route'; info.appendChild(a); }
+        if (r.post) { if (r.link) info.appendChild(document.createTextNode(' · ')); const a = document.createElement('a'); a.href = r.post; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View announcement'; info.appendChild(a); }
         document.querySelectorAll('.br[data-route]').forEach(bar => { if (bar.dataset.route.toLowerCase() === r.route.toLowerCase()) bar.classList.add('on'); });
         const chip = document.getElementById('chip-' + r.day.toLowerCase());
         if (chip) chip.querySelector('span').textContent = '12:00 PM · ' + r.route;
