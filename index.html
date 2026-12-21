@@ -81,6 +81,8 @@ nav a:hover{background:var(--card)}
 .btn.o{border:2px solid currentColor}
 .scene{display:block;width:100%;height:clamp(300px,46vw,560px);margin-top:clamp(-200px,-12vw,-40px)}
 .scene text{font:600 17px Barlow,sans-serif;fill:var(--label)}
+.scene text.sky{paint-order:stroke;stroke:var(--fog);stroke-width:5px;stroke-linejoin:round}
+@media (max-width:700px){.scene text{font-size:28px}.scene text.sky{stroke-width:7px}}
 .fog{animation:drift 38s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(-90px)}}
 
@@ -310,8 +312,8 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <use href="#tree" transform="translate(1240 310) scale(.9)"/>
       <use href="#tree" transform="translate(1380 324) scale(.6)"/>
     </g>
-    <text x="440" y="296">Skyline Blvd</text>
-    <text x="700" y="282">Pacific fog</text>
+    <text class="sky" x="466" y="292" text-anchor="middle">Skyline Blvd</text>
+    <text class="sky" x="768" y="280" text-anchor="middle">Pacific fog</text>
 
     <path d="M0 430 C280 368 560 404 820 372 S1240 384 1440 404 V560 H0Z" fill="var(--hill)"/>
     <path d="M820 372 C700 420 620 470 560 560 H0 V430 C280 368 560 404 820 372Z" fill="var(--hill-sh)" opacity=".35"/>
