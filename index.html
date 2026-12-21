@@ -161,6 +161,16 @@ nav a:hover{background:var(--card)}
 .place h4{font-size:24px}
 .place .loc{font-weight:600;font-size:15px;opacity:.75;margin:2px 0 6px}
 .place p{margin:0;font-size:16px}
+.plinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.plinks a{font-size:14px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:rgba(16,34,58,.1);color:inherit}
+.plinks a:hover{background:rgba(16,34,58,.2)}
+.br small .gpx{font-weight:600}
+.comm .filters button{border-color:rgba(16,34,58,.35);color:var(--gold-ink,#10223a)}
+.comm .filters button.on{background:#10223a;color:#fff;border-color:#10223a}
+.cols.one{grid-template-columns:minmax(0,1fr)}
+.cols.one>div:not(.hidden){display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
+.cols.one>div .place{margin:0}
+.cols.one h3{grid-column:1/-1}
 
 /* Ads & sponsorship */
 .adband{padding:clamp(20px,3vw,32px) max(5vw,16px)}
@@ -410,13 +420,13 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
             <p class="noon-tip" data-tip-wrap hidden>Ride the Noon Ride often? These weekly routes are kept up to date for free. <a href="#advertise" data-tip target="_blank" rel="noopener">☕ Buy us a coffee</a></p>
           </div>
           <div class="bars" aria-label="Noon Ride route options by distance">
-            <div class="br" data-route="Corte Madera"><div><a href="https://www.strava.com/routes/13893676" target="_blank" rel="noopener">Corte Madera</a><small>~1,642 ft gain</small></div><div class="t"><div class="f" style="width:71.5%">27.4 mi</div></div></div>
-            <div class="br" data-route="3 Hills"><div><a href="https://www.strava.com/routes/13893735" target="_blank" rel="noopener">3 Hills</a><small>~1,596 ft gain</small></div><div class="t"><div class="f" style="width:70.8%">27.1 mi</div></div></div>
-            <div class="br" data-route="Reverse Double Alpine"><div><a href="https://www.strava.com/routes/13893751" target="_blank" rel="noopener">Reverse Double Alpine</a><small>~1,665 ft gain</small></div><div class="t"><div class="f" style="width:74.7%">28.6 mi</div></div></div>
-            <div class="br" data-route="Double Sandhill"><div><a href="https://www.strava.com/routes/13902797" target="_blank" rel="noopener">Double Sandhill</a><small>~1,913 ft gain</small></div><div class="t"><div class="f" style="width:80.7%">30.9 mi</div></div></div>
-            <div class="br" data-route="Godetia and Cañada"><div><a href="https://www.strava.com/routes/2820334954909347952" target="_blank" rel="noopener">Godetia and Cañada</a><small>~1,877 ft gain</small></div><div class="t"><div class="f" style="width:84.6%">32.4 mi</div></div></div>
-            <div class="br" data-route="Cañada and 92"><div><a href="https://www.strava.com/routes/13893686" target="_blank" rel="noopener">Cañada and 92</a><small>~2,109 ft gain</small></div><div class="t"><div class="f" style="width:89.6%">34.3 mi</div></div></div>
-            <div class="br" data-route="The Long Route"><div><a href="https://www.strava.com/routes/13893712" target="_blank" rel="noopener">The Long Route</a><small>~1,895 ft gain</small></div><div class="t"><div class="f" style="width:100%">38.3 mi</div></div></div>
+            <div class="br" data-route="Corte Madera"><div><a href="https://www.strava.com/routes/13893676" target="_blank" rel="noopener">Corte Madera</a><small>~1,642 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893676/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:71.5%">27.4 mi</div></div></div>
+            <div class="br" data-route="3 Hills"><div><a href="https://www.strava.com/routes/13893735" target="_blank" rel="noopener">3 Hills</a><small>~1,596 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893735/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:70.8%">27.1 mi</div></div></div>
+            <div class="br" data-route="Reverse Double Alpine"><div><a href="https://www.strava.com/routes/13893751" target="_blank" rel="noopener">Reverse Double Alpine</a><small>~1,665 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893751/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:74.7%">28.6 mi</div></div></div>
+            <div class="br" data-route="Double Sandhill"><div><a href="https://www.strava.com/routes/13902797" target="_blank" rel="noopener">Double Sandhill</a><small>~1,913 ft gain · <a class="gpx" href="https://www.strava.com/routes/13902797/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:80.7%">30.9 mi</div></div></div>
+            <div class="br" data-route="Godetia and Cañada"><div><a href="https://www.strava.com/routes/2820334954909347952" target="_blank" rel="noopener">Godetia and Cañada</a><small>~1,877 ft gain · <a class="gpx" href="https://www.strava.com/routes/2820334954909347952/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:84.6%">32.4 mi</div></div></div>
+            <div class="br" data-route="Cañada and 92"><div><a href="https://www.strava.com/routes/13893686" target="_blank" rel="noopener">Cañada and 92</a><small>~2,109 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893686/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:89.6%">34.3 mi</div></div></div>
+            <div class="br" data-route="The Long Route"><div><a href="https://www.strava.com/routes/13893712" target="_blank" rel="noopener">The Long Route</a><small>~1,895 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893712/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:100%">38.3 mi</div></div></div>
           </div>
         </div>
       </article>
@@ -532,23 +542,29 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <h2>Shops, cafés and clubs</h2>
       <p>The places that keep Peninsula riders rolling, fed, and fast.</p>
     </div>
-    <div class="cols">
-      <div>
+    <div class="filters" id="comm-filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="shops">Shops</button>
+      <button data-f="cafes">Cafés</button>
+      <button data-f="clubs">Clubs &amp; training</button>
+    </div>
+    <div class="cols" id="comm-grid">
+      <div data-cat="shops">
         <h3>Shops</h3>
-        <div class="place"><h4>Palo Alto Bicycles</h4><div class="loc">Palo Alto</div><p>Longtime local shop and unofficial hub for regional route info and group ride news.</p></div>
-        <div class="place"><h4>Summit Bicycles</h4><div class="loc">California Ave, Palo Alto</div><p>Full-service road and gravel shop near the Cal Ave corridor.</p></div>
-        <div class="place"><h4>The Bicycle Outfitter</h4><div class="loc">Los Altos</div><p>Longstanding Los Altos shop, a common meeting point for local rides.</p></div>
-        <div class="place"><h4>San Mateo Cycle Sport</h4><div class="loc">66 E 4th Ave, San Mateo</div><p>Downtown San Mateo shop known for solid service and a loyal local road racing crowd.</p></div>
+        <div class="place"><h4>Palo Alto Bicycles</h4><div class="loc">Palo Alto</div><p>Longtime local shop and unofficial hub for regional route info and group ride news.</p><div class="plinks"><a href="https://www.paloaltobicycles.com/" target="_blank" rel="noopener">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Palo+Alto+Bicycles%2C+Palo+Alto%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
+        <div class="place"><h4>Summit Bicycles</h4><div class="loc">California Ave, Palo Alto</div><p>Full-service road and gravel shop near the Cal Ave corridor.</p><div class="plinks"><a href="https://www.summitbicycles.com/" target="_blank" rel="noopener">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Summit+Bicycles%2C+California+Ave%2C+Palo+Alto%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
+        <div class="place"><h4>The Bicycle Outfitter</h4><div class="loc">Los Altos</div><p>Longstanding Los Altos shop, a common meeting point for local rides.</p><div class="plinks"><a href="https://www.bicycleoutfitter.com/" target="_blank" rel="noopener">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Bicycle+Outfitter%2C+Los+Altos%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
+        <div class="place"><h4>San Mateo Cycle Sport</h4><div class="loc">66 E 4th Ave, San Mateo</div><p>Downtown San Mateo shop known for solid service and a loyal local road racing crowd.</p><div class="plinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=San+Mateo+Cycle+Sport%2C+66+E+4th+Ave%2C+San+Mateo%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
       </div>
-      <div>
+      <div data-cat="cafes">
         <h3>Cafés</h3>
-        <div class="place"><h4>Alice's Restaurant</h4><div class="loc">Skyline Blvd &amp; Hwy 84, Woodside</div><p>The iconic regroup stop atop Skyline, practically a rite of passage after Old La Honda.</p></div>
-        <div class="place"><h4>Peet's Coffee</h4><div class="loc">Downtown Los Altos</div><p>Classic pre-ride meeting spot and post-ride coffee stop for several local group rides.</p></div>
-        <div class="place"><h4>La Honda Store</h4><div class="loc">La Honda</div><p>Rustic country store at the base of the coastal climbs, a favorite refuel stop on the Coast Loop.</p></div>
+        <div class="place"><h4>Alice's Restaurant</h4><div class="loc">Skyline Blvd &amp; Hwy 84, Woodside</div><p>The iconic regroup stop atop Skyline, practically a rite of passage after Old La Honda.</p><div class="plinks"><a href="https://alicesrestaurant.com/" target="_blank" rel="noopener">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alice%27s+Restaurant%2C+Skyline+Blvd%2C+Woodside%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
+        <div class="place"><h4>Peet's Coffee</h4><div class="loc">Downtown Los Altos</div><p>Classic pre-ride meeting spot and post-ride coffee stop for several local group rides.</p><div class="plinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=Peet%27s+Coffee%2C+Los+Altos%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
+        <div class="place"><h4>La Honda Store</h4><div class="loc">La Honda</div><p>Rustic country store at the base of the coastal climbs, a favorite refuel stop on the Coast Loop.</p><div class="plinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Honda+Store%2C+La+Honda%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
       </div>
-      <div>
+      <div data-cat="clubs">
         <h3>Clubs &amp; training</h3>
-        <div class="place"><h4>Alto Velo Cycling Club</h4><div class="loc">Los Altos / Palo Alto</div><p>Organizes the Morning, Noon, Spectrum, and Valley rides, a great way to build fitness with structured group efforts.</p></div>
+        <div class="place"><h4>Alto Velo Cycling Club</h4><div class="loc">Los Altos / Palo Alto</div><p>Organizes the Morning, Noon, Spectrum, and Valley rides, a great way to build fitness with structured group efforts.</p><div class="plinks"><a href="https://www.altovelo.org/" target="_blank" rel="noopener">Website</a></div></div>
         <div class="place"><h4>Stanford Cycling</h4><div class="loc">Stanford</div><p>Publishes local route guides and hosts training rides open to the broader community.</p></div>
       </div>
     </div>
@@ -799,6 +815,15 @@ const MONEY = {
     btns.forEach(x => x.classList.toggle('on', x === b));
     const f = b.dataset.f;
     cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
+  }));
+
+  const cbtns = document.querySelectorAll('#comm-filters button');
+  const cgrid = document.getElementById('comm-grid');
+  cbtns.forEach(b => b.addEventListener('click', () => {
+    cbtns.forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    cgrid.classList.toggle('one', f !== 'all');
+    cgrid.querySelectorAll(':scope > [data-cat]').forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
   }));
 
   const toggle = document.getElementById('nav-toggle');
