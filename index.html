@@ -3,9 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peninsula Cyclist</title>
+<title>Peninsula Cyclist: Group Rides, Climbs &amp; Routes in Palo Alto, Woodside &amp; the SF Peninsula</title>
 <meta name="claude:search" content="A road cycling website for the SF Peninsula and South Bay: a weekly group ride calendar, classic climbs and loops filtered by difficulty, local bike shops, cafés and clubs, a ride essentials gear list, sponsored ad spaces, and an Advertise section with sponsor packages and prices. It opens on an illustrated golden-hour poster of foggy ridges, redwoods on Skyline, golden hills and a rider on switchbacks, in sky blue, gold and poppy orange. A local cycling club or ride guide site.">
 <meta name="description" content="Group rides, classic climbs, and community for road cyclists on the SF Peninsula and South Bay: Palo Alto, Los Altos, Woodside, Portola Valley, and beyond.">
+<link rel="canonical" href="https://peninsulacyclist.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peninsula Cyclist">
+<meta property="og:title" content="Peninsula Cyclist: Ride the Peninsula">
+<meta property="og:description" content="Group rides, classic climbs, and community for road cyclists on the SF Peninsula and South Bay: Palo Alto, Los Altos, Woodside, Portola Valley, and beyond.">
+<meta property="og:url" content="https://peninsulacyclist.com/">
+<meta property="og:image" content="https://peninsulacyclist.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Peninsula Cyclist", "url": "https://peninsulacyclist.com/", "description": "Group rides, classic climbs, and community for road cyclists on the SF Peninsula and South Bay: Palo Alto, Los Altos, Woodside, Portola Valley, and beyond."}, {"@type": "ItemList", "name": "Peninsula group rides", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Event", "name": "The Noon Ride", "description": "Weekday lunchtime group ride with longer route options on Tuesdays and Thursdays.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"], "startTime": "12:00", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Page Mill Rd & Old Page Mill Rd", "address": {"@type": "PostalAddress", "addressLocality": "Palo Alto", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/rides/noon-ride.html"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Event", "name": "The Morning Ride", "description": "Fast regroup ride climbing Sand Hill Rd with sprints and a Page Mill climb.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Tuesday", "https://schema.org/Thursday"], "startTime": "06:10", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Starbucks, Downtown Los Altos", "address": {"@type": "PostalAddress", "addressLocality": "Los Altos", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/#morning"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Event", "name": "The Valley Ride", "description": "Fast evening ride through Woodside and Portola Valley (daylight saving time months).", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Wednesday"], "startTime": "18:00", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Peet's Coffee, Los Altos", "address": {"@type": "PostalAddress", "addressLocality": "Los Altos", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/#valley"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Event", "name": "The Spectrum Ride", "description": "Fast Saturday pack ride along Foothill Expressway to Page Mill and Arastradero.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Saturday"], "startTime": "09:00", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Hollenbeck & Homestead", "address": {"@type": "PostalAddress", "addressLocality": "Sunnyvale", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/#rides"}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -150,6 +161,8 @@ nav a:hover{background:var(--card)}
 .route .climb{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);font-weight:600}
 .route .seg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:6px;font-weight:400}
 .route .seg a{color:var(--poppy-ink);font-weight:600}
+.route .guide{font-weight:600;color:var(--poppy-ink);text-decoration:none}
+.route .guide:hover{text-decoration:underline}
 .hidden{display:none!important}
 
 /* Community */
@@ -411,7 +424,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
           <div>
             <h3>The Noon Ride</h3>
             <p class="where">Alto Velo · Page Mill &amp; Old Page Mill Rd, Palo Alto</p>
-            <p>A brisk lunchtime loop back to Page Mill and Foothill, with longer options Tue–Thu and several sprint points along the way. The route varies by day.</p>
+            <p>A brisk lunchtime loop back to Page Mill and Foothill, with longer options Tue–Thu and several sprint points along the way. The route varies by day. <a href="rides/noon-ride.html">Noon Ride guide and all routes →</a></p>
             <div class="thisweek" id="noon-week">
               <h4>This week's Tue &amp; Thu routes</h4>
               <div class="wr"><b>Tue</b><div><span>Not announced yet. Routes are posted on the Noon Ride Strava club and Facebook group.</span></div></div>
@@ -473,6 +486,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
         <div class="climb">Climb: Old La Honda Rd
           <div class="seg"><span>3.1 mi · 1,275 ft · 7.8% avg</span><a href="https://www.strava.com/segments/8109834" target="_blank" rel="noopener">Strava leaderboard</a></div>
         </div>
+        <a class="guide" href="routes/old-la-honda.html">Full route guide →</a>
       </article>
       <article class="route" data-cat="epic">
         <span class="lvl epic">Epic</span>
@@ -482,6 +496,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
         <div class="climb">Climb: Kings Mountain Rd
           <div class="seg"><span>3.9 mi · 1,478 ft · 7.3% avg</span><a href="https://www.strava.com/segments/34372127" target="_blank" rel="noopener">Strava leaderboard</a></div>
         </div>
+        <a class="guide" href="routes/kings-mountain-loop.html">Full route guide →</a>
       </article>
       <article class="route" data-cat="intermediate">
         <span class="lvl intermediate">Intermediate</span>
@@ -492,6 +507,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
           <div class="seg"><span>Arastradero: 1.5 mi · 207 ft · 2.7% avg</span><a href="https://www.strava.com/segments/36283474" target="_blank" rel="noopener">Strava leaderboard</a></div>
           <div class="seg"><span>Sand Hill: 3.4 mi · 275 ft · 1.4% avg</span><a href="https://www.strava.com/segments/858108" target="_blank" rel="noopener">Strava leaderboard</a></div>
         </div>
+        <a class="guide" href="routes/los-altos-hills-tour.html">Full route guide →</a>
       </article>
       <article class="route" data-cat="easy">
         <span class="lvl easy">Easy</span>
@@ -499,6 +515,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
         <div class="stat">~25.6 mi · ~1,170 ft</div>
         <p>A moderate bay-flats-to-foothills loop that's popular for weekday recovery spins and newer riders building endurance without heavy climbing.</p>
         <div class="climb">Rolling terrain</div>
+        <a class="guide" href="routes/the-loop.html">Full route guide →</a>
       </article>
       <article class="route" data-cat="epic">
         <span class="lvl epic">Epic</span>
@@ -508,6 +525,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
         <div class="climb">Climb: Tunitas Creek Rd
           <div class="seg"><span>6.9 mi · 1,852 ft · 5.1% avg</span><a href="https://www.strava.com/segments/20974950" target="_blank" rel="noopener">Strava leaderboard</a></div>
         </div>
+        <a class="guide" href="routes/coast-loop-tunitas-creek.html">Full route guide →</a>
       </article>
       <article class="route" data-cat="epic">
         <span class="lvl epic">Epic</span>
@@ -515,6 +533,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
         <div class="stat soft">Extended coastal epic</div>
         <p>The Coast Loop's bigger sibling extends south along Highway 1 to Pescadero Road before turning back inland over another mountain pass. For riders chasing a full-day adventure.</p>
         <div class="climb">Climb: Pescadero Rd + Kings Mtn</div>
+        <a class="guide" href="routes/big-coast-loop.html">Full route guide →</a>
       </article>
       <article class="route" data-cat="intermediate">
         <span class="lvl intermediate">Intermediate</span>
@@ -524,6 +543,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
         <div class="climb">Climb: Old La Honda Rd
           <div class="seg"><span>3.1 mi · 1,275 ft · 7.8% avg</span><a href="https://www.strava.com/segments/8109834" target="_blank" rel="noopener">Strava leaderboard</a></div>
         </div>
+        <a class="guide" href="routes/skyline-old-la-honda-short-loop.html">Full route guide →</a>
       </article>
       <article class="route" data-cat="easy">
         <span class="lvl easy">Easy</span>
@@ -531,6 +551,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
         <div class="stat">~12–15 mi</div>
         <p>A friendly loop through Stanford's foothills and around the Dish area, connecting to flat stretches of Foothill Expressway. A good warm-up or newcomer-friendly route.</p>
         <div class="climb">Gentle rollers</div>
+        <a class="guide" href="routes/stanford-dish-foothill-flats.html">Full route guide →</a>
       </article>
     </div>
   </div>
