@@ -18,6 +18,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Peninsula Cyclist", "url": "https://peninsulacyclist.com/", "description": "Group rides, classic climbs, and community for road cyclists on the SF Peninsula and South Bay: Palo Alto, Los Altos, Woodside, Portola Valley, and beyond."}, {"@type": "ItemList", "name": "Peninsula group rides", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Event", "name": "The Noon Ride", "description": "Weekday lunchtime group ride with longer route options on Tuesdays and Thursdays.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"], "startTime": "12:00", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Page Mill Rd & Old Page Mill Rd", "address": {"@type": "PostalAddress", "addressLocality": "Palo Alto", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/rides/noon-ride.html"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Event", "name": "The Morning Ride", "description": "Fast regroup ride climbing Sand Hill Rd with sprints and a Page Mill climb.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Tuesday", "https://schema.org/Thursday"], "startTime": "06:10", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Starbucks, Downtown Los Altos", "address": {"@type": "PostalAddress", "addressLocality": "Los Altos", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/#morning"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Event", "name": "The Valley Ride", "description": "Fast evening ride through Woodside and Portola Valley (daylight saving time months).", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Wednesday"], "startTime": "18:00", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Peet's Coffee, Los Altos", "address": {"@type": "PostalAddress", "addressLocality": "Los Altos", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/#valley"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Event", "name": "The Spectrum Ride", "description": "Fast Saturday pack ride along Foothill Expressway to Page Mill and Arastradero.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": true, "eventSchedule": {"@type": "Schedule", "byDay": ["https://schema.org/Saturday"], "startTime": "09:00", "scheduleTimezone": "America/Los_Angeles", "repeatFrequency": "P1W"}, "location": {"@type": "Place", "name": "Hollenbeck & Homestead", "address": {"@type": "PostalAddress", "addressLocality": "Sunnyvale", "addressRegion": "CA", "addressCountry": "US"}}, "organizer": {"@type": "Organization", "name": "Alto Velo"}, "url": "https://peninsulacyclist.com/rides/spectrum-ride.html"}}]}]}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -63,6 +66,25 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helve
 h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 a{color:inherit}
 img,svg{max-width:100%}
+.today{background:var(--card);padding:28px max(5vw,16px)}
+.today .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:22px;align-items:start}
+.today h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 6px}
+.today .sub{margin:0;color:var(--muted);font-size:15px}
+.today-rides{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.today-rides li{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px}
+.today-rides a{font-weight:600;color:var(--ink)}
+.today-rides small{display:block;color:var(--muted)}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wx-card{background:var(--bg);border-radius:14px;padding:14px 16px}
+.wx-card h3{font-size:20px;margin:0}
+.wx-card .where{font-size:13px;color:var(--muted);margin-bottom:6px}
+.wx-card .t{font:700 34px/1 "Barlow Condensed",sans-serif}
+.wx-card .d{font-size:15px;margin-top:4px}
+.wx-card .m{font-size:14px;color:var(--muted);margin-top:4px}
+.wx-foot{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
+.wx-foot a{color:inherit}
+@media (max-width:860px){.today .in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.wx{grid-template-columns:minmax(0,1fr)}}
 .band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:0 auto}
 .head{max-width:680px;margin-bottom:clamp(28px,4vw,48px)}
@@ -374,11 +396,27 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   </svg>
 </section>
 
+<section class="today" id="today" aria-labelledby="today-h">
+  <div class="in">
+    <div>
+      <h2 id="today-h">Riding today?</h2>
+      <p class="sub" id="today-date">Today's group rides and conditions.</p>
+      <ul class="today-rides" id="today-rides"></ul>
+    </div>
+    <div class="wx" id="wx">
+      <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/91,89/forecast/hourly"><h3>Flats</h3><div class="where">Palo Alto · Foothill Expwy</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
+      <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/87,87/forecast/hourly"><h3>Hills</h3><div class="where">Skyline · Woodside hills</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
+      <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/82,85/forecast/hourly"><h3>Coast</h3><div class="where">Pescadero · Hwy 1</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
+      <p class="wx-foot"><span id="sunset"></span> Forecasts from the <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">National Weather Service</a>. New to group rides? Read the <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="rides">
   <div class="in">
     <div class="head">
       <h2>Ride with locals</h2>
-      <p>Long-running local drop rides and social spins, led by neighborhood clubs and shops from Sunnyvale to San Francisco.</p>
+      <p>Long-running local drop rides and social spins, led by neighborhood clubs and shops from Sunnyvale to San Francisco. New to group rides? Start with our <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>.</p>
     </div>
 
     <div class="week" aria-label="Weekly group ride calendar">
@@ -732,7 +770,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
     </nav>
-    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · <a data-mail="Hello" href="#advertise">Contact</a></small>
+    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · <a data-mail="Hello" href="#advertise">Contact</a></small>
   </div>
 </footer>
 
@@ -866,6 +904,80 @@ const MONEY = {
   };
   toggle.addEventListener('click', () => setNav(!nav.classList.contains('open')));
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNav(false)));
+}
+</script>
+<script>
+/* ===== Riding today: today's group rides + NWS forecasts + sunset ===== */
+{
+  const TZ = 'America/Los_Angeles';
+  const now = new Date();
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(now).map(p => [p.type, p.value]));
+  const iso = `${parts.year}-${parts.month}-${parts.day}`;
+  const dow = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.weekday);
+  document.getElementById('today-date').textContent = now.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' }) + ': group rides and conditions.';
+  const noon = ['Noon Ride', '12:00 PM', 'rides/noon-ride.html', 'Page Mill & Old Page Mill Rd, Palo Alto'];
+  const SCHED = {
+    0: [],
+    1: [noon],
+    2: [['Morning Ride', '6:10 AM', '#morning', 'Starbucks, downtown Los Altos'], noon],
+    3: [noon, ['Valley Ride', '6:00 PM (daylight saving months)', '#valley', "Peet's Coffee, Los Altos"]],
+    4: [['Morning Ride', '6:10 AM', '#morning', 'Starbucks, downtown Los Altos'], noon],
+    5: [noon],
+    6: [['Spectrum Ride', '9:00 AM', 'rides/spectrum-ride.html', 'Hollenbeck & Homestead, Sunnyvale'], ['Roasters Ride', '9:00 AM', '#roasters', 'Java Hut, Fairfax (Marin)']]
+  };
+  const list = document.getElementById('today-rides');
+  const rides = SCHED[dow] || [];
+  const week = (typeof NOON_WEEK !== 'undefined') ? NOON_WEEK : [];
+  if (!rides.length) {
+    list.innerHTML = '<li>No group ride listed today. <a href="#routes">Pick a route</a> and ride your own.</li>';
+  }
+  rides.forEach(([name, time, href, where]) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.href = href; a.textContent = name;
+    li.append(a, document.createTextNode(' · ' + time));
+    const sm = document.createElement('small'); sm.textContent = where;
+    if (name === 'Noon Ride') {
+      const r = week.find(x => x.date === iso);
+      if (r && r.route) sm.textContent = (r.route === 'No ride' ? 'No ride today' + (r.note ? ' (' + r.note + ')' : '') : 'Today: ' + r.route + (r.miles ? ' · ' + r.miles + ' mi' : '')) ;
+    }
+    li.append(sm); list.append(li);
+  });
+
+  // Sunset (NOAA sunrise equation) for Palo Alto
+  const sunset = (() => {
+    const rad = Math.PI / 180, lat = 37.44, lng = -122.14;
+    const noonUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, 20);
+    const J = noonUTC / 86400000 + 2440587.5;
+    const n = Math.ceil(J - 2451545.0 + 0.0008);
+    const Js = n - lng / 360;
+    const M = (357.5291 + 0.98560028 * Js) % 360;
+    const C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+    const lam = (M + C + 180 + 102.9372) % 360;
+    const Jt = 2451545.0 + Js + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * lam * rad);
+    const dec = Math.asin(Math.sin(lam * rad) * Math.sin(23.4397 * rad));
+    const w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad;
+    return new Date((Jt + w / 360 - 2440587.5) * 86400000);
+  })();
+  document.getElementById('sunset').textContent = 'Sunset ' + sunset.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) + '.';
+
+  document.querySelectorAll('.wx-card[data-wx]').forEach(async card => {
+    const set = (sel, txt) => card.querySelector(sel).textContent = txt;
+    try {
+      const res = await fetch(card.dataset.wx, { headers: { Accept: 'application/geo+json' } });
+      if (!res.ok) throw new Error(res.status);
+      const periods = (await res.json()).properties.periods;
+      const upcoming = periods.filter(p => new Date(p.endTime) > now).slice(0, 10);
+      const cur = upcoming[0];
+      const temps = upcoming.map(p => p.temperature);
+      const rain = Math.max(0, ...upcoming.map(p => (p.probabilityOfPrecipitation && p.probabilityOfPrecipitation.value) || 0));
+      set('.t', cur.temperature + '°' + cur.temperatureUnit);
+      set('.d', cur.shortForecast);
+      set('.m', `Wind ${cur.windSpeed} ${cur.windDirection} · Next 10 h ${Math.min(...temps)}–${Math.max(...temps)}° · Rain ${rain}%`);
+    } catch (err) {
+      set('.d', 'Forecast unavailable right now.');
+      set('.m', '');
+    }
+  });
 }
 </script>
 </body>

@@ -40,3 +40,15 @@ ul.tips li{margin:6px 0}
 .note{font-size:15px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);text-align:center;font-size:15px;color:var(--muted)}
 footer a{color:inherit}
+.map{height:360px;border-radius:14px;margin:20px 0 6px;background:var(--card);z-index:0}
+.profile{margin:14px 0 4px}
+.profile svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}
+.profile svg text{font:12px Barlow,sans-serif;fill:var(--muted)}
+.profile svg .grid{stroke:var(--line);stroke-width:1}
+.profile svg .pl{fill:none;stroke:var(--ink);stroke-width:1.5}
+.profile figcaption{font-size:15px;margin-top:6px}
+.legend{display:inline-flex;gap:6px;align-items:center;margin-left:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.routes-table tr[data-route]{cursor:pointer}
+.routes-table tr.sel{background:var(--card)}
