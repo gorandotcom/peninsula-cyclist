@@ -643,8 +643,8 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <p>Upcoming USA Cycling road races, criteriums, circuit races and time trials in Northern California.</p>
     </div>
     <div class="filters" id="race-filters">
-      <button class="on" data-f="near">Bay Area</button>
-      <button data-f="all">All Northern California</button>
+      <button class="on" data-f="all">All races</button>
+      <button data-f="near">Bay Area only</button>
     </div>
     <div class="rlist" id="race-list">
       <h3 class="rmonth" data-month="2027-01">January 2027</h3>
@@ -1026,7 +1026,7 @@ const MONEY = {
       document.getElementById('race-empty').hidden = any;
     };
     btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.f); }));
-    show('near');
+    show('all');
   }
 
   const cbtns = document.querySelectorAll('#comm-filters button');
