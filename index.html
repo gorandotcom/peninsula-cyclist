@@ -210,6 +210,24 @@ nav a:hover{background:var(--card)}
 .cols.one>div .place{margin:0}
 .cols.one h3{grid-column:1/-1}
 
+/* Races */
+.races .filters button{border-color:var(--line);color:var(--ink)}
+.races .filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px 18px;align-items:start}
+.rmonth{grid-column:1/-1;font-size:28px;margin:18px 0 2px}
+.rmonth:first-child{margin-top:0}
+.race{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.race:hover{outline:2px solid var(--poppy)}
+.rdate{flex:none;width:52px;text-align:center;border-radius:10px;background:var(--bg);padding:4px 0;font-size:13px;color:var(--muted);line-height:1.1}
+.rdate b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;color:var(--ink)}
+.rbody strong{display:block;font-size:17px;line-height:1.25}
+.rbody small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.rtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rtag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
+.rtag.near{background:var(--poppy);color:#1a0a02}
+.rnote{color:var(--muted);font-size:14px;margin-top:22px}
+.rnote a{color:inherit}
+
 /* Ads & sponsorship */
 .adband{padding:clamp(20px,3vw,32px) max(5vw,16px)}
 .ad{max-width:1240px;margin:0 auto;border:2px dashed var(--line);border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;background:var(--card);min-height:110px}
@@ -302,6 +320,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
     <nav id="site-nav">
       <a href="#rides">Rides</a>
       <a href="#routes">Routes</a>
+      <a href="#races">Races</a>
       <a href="#community">Community</a>
       <a href="#gear">Gear</a>
       <a href="#advertise">Advertise</a>
@@ -617,6 +636,92 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   </div>
 </section>
 
+<section class="band races" id="races">
+  <div class="in">
+    <div class="head">
+      <h2>2027 races</h2>
+      <p>Upcoming USA Cycling road races, criteriums, circuit races and time trials in Northern California.</p>
+    </div>
+    <div class="filters" id="race-filters">
+      <button class="on" data-f="near">Bay Area</button>
+      <button data-f="all">All Northern California</button>
+    </div>
+    <div class="rlist" id="race-list">
+      <h3 class="rmonth" data-month="2027-01">January 2027</h3>
+      <a class="race" href="https://ncnca.org/event/race-dynamics-academy/" target="_blank" rel="noopener" data-date="2027-01-17" data-near="1" data-month="2027-01">
+        <span class="rdate"><b>17</b>Sun</span><span class="rbody"><strong>Race Dynamics Academy #1</strong><small>Criterium · Livermore, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span><span class="rtag">Clinic</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/cal-aggie-criterium-2/" target="_blank" rel="noopener" data-date="2027-01-23" data-near="0" data-month="2027-01">
+        <span class="rdate"><b>23</b>Sat</span><span class="rbody"><strong>Cal Aggie Criterium</strong><small>Criterium · Sacramento, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/uc-davis-flatlands-circuit-3/" target="_blank" rel="noopener" data-date="2027-01-24" data-near="0" data-month="2027-01">
+        <span class="rdate"><b>24</b>Sun</span><span class="rbody"><strong>UC Davis Flatlands</strong><small>Circuit race · Davis, CA</small><span class="rtags"></span></span></a>
+      <a class="race" href="https://ncnca.org/event/race-dynamics-academy-2/" target="_blank" rel="noopener" data-date="2027-01-31" data-near="1" data-month="2027-01">
+        <span class="rdate"><b>31</b>Sun</span><span class="rbody"><strong>Race Dynamics Academy #2</strong><small>Criterium · Livermore, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span><span class="rtag">Clinic</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-02">February 2027</h3>
+      <a class="race" href="https://ncnca.org/event/cantua-creek-road-race-7/" target="_blank" rel="noopener" data-date="2027-02-13" data-near="0" data-month="2027-02">
+        <span class="rdate"><b>13</b>Sat</span><span class="rbody"><strong>Cantua Creek Road Race</strong><small>Road race · Coalinga, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/copper-valley-circuit-race-7/" target="_blank" rel="noopener" data-date="2027-02-21" data-near="0" data-month="2027-02">
+        <span class="rdate"><b>21</b>Sun</span><span class="rbody"><strong>Copper Valley Circuit Race</strong><small>Circuit race · Copperopolis, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/snelling-road-race-6/" target="_blank" rel="noopener" data-date="2027-02-27" data-near="0" data-month="2027-02">
+        <span class="rdate"><b>27</b>Sat</span><span class="rbody"><strong>Snelling Road Race</strong><small>Road race · Snelling, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-03">March 2027</h3>
+      <a class="race" href="https://ncnca.org/event/sgw-land-park-criterium-4/" target="_blank" rel="noopener" data-date="2027-03-13" data-near="0" data-month="2027-03">
+        <span class="rdate"><b>13</b>Sat</span><span class="rbody"><strong>SGW Land Park Criterium</strong><small>Criterium · Sacramento, CA</small><span class="rtags"><span class="rtag">Juniors</span><span class="rtag">Kids race</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/sgw-bariani-road-race-4/" target="_blank" rel="noopener" data-date="2027-03-14" data-near="0" data-month="2027-03">
+        <span class="rdate"><b>14</b>Sun</span><span class="rbody"><strong>Bariani Road Race</strong><small>Road race · Zamora, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/los-gatos-roofing-cats-hill-classic/" target="_blank" rel="noopener" data-date="2027-03-20" data-near="1" data-month="2027-03">
+        <span class="rdate"><b>20</b>Sat</span><span class="rbody"><strong>Los Gatos Roofing Cat’s Hill Classic</strong><small>Criterium · Los Gatos, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span><span class="rtag">Kids race</span><span class="rtag">Hwy 17 Omnium</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/santa-cruz-classic-criterium-4/" target="_blank" rel="noopener" data-date="2027-03-21" data-near="1" data-month="2027-03">
+        <span class="rdate"><b>21</b>Sun</span><span class="rbody"><strong>Santa Cruz Classic Criterium</strong><small>Criterium · Santa Cruz, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Kids race</span><span class="rtag">Hwy 17 Omnium</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/copperopolis-road-race-6/" target="_blank" rel="noopener" data-date="2027-03-27" data-near="0" data-month="2027-03">
+        <span class="rdate"><b>27</b>Sat</span><span class="rbody"><strong>Copperopolis Road Race</strong><small>Road race · Milton, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-04">April 2027</h3>
+      <a class="race" href="https://ncnca.org/event/berkeley-hills-road-race-7/" target="_blank" rel="noopener" data-date="2027-04-17" data-near="1" data-month="2027-04">
+        <span class="rdate"><b>17</b>Sat</span><span class="rbody"><strong>Berkeley Hills Road Race</strong><small>Road race · Orinda, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/berkeley-streets-criterium-3/" target="_blank" rel="noopener" data-date="2027-04-18" data-near="1" data-month="2027-04">
+        <span class="rdate"><b>18</b>Sun</span><span class="rbody"><strong>Berkeley Streets Criterium</strong><small>Criterium · Berkeley, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span><span class="rtag">Kids race</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/golden-state-race-series-time-trial-4/" target="_blank" rel="noopener" data-date="2027-04-30" data-near="0" data-month="2027-04">
+        <span class="rdate"><b>30</b>Fri</span><span class="rbody"><strong>Golden State Race Series – Time Trial</strong><small>Time trial · Rancho Cordova, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-05">May 2027</h3>
+      <a class="race" href="https://ncnca.org/event/golden-state-race-series-criterium-4/" target="_blank" rel="noopener" data-date="2027-05-01" data-near="0" data-month="2027-05">
+        <span class="rdate"><b>1</b>Sat</span><span class="rbody"><strong>Golden State Race Series – Criterium</strong><small>Criterium · Rancho Cordova, CA</small><span class="rtags"><span class="rtag">Juniors</span><span class="rtag">Kids race</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/golden-state-race-series-circuit-4/" target="_blank" rel="noopener" data-date="2027-05-02" data-near="0" data-month="2027-05">
+        <span class="rdate"><b>2</b>Sun</span><span class="rbody"><strong>Golden State Race Series – Circuit</strong><small>Circuit race · Rancho Cordova, CA</small><span class="rtags"><span class="rtag">Juniors</span><span class="rtag">Kids race</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/winchester-circuit-race-8/" target="_blank" rel="noopener" data-date="2027-05-08" data-near="0" data-month="2027-05">
+        <span class="rdate"><b>8</b>Sat</span><span class="rbody"><strong>Winchester Circuit Race</strong><small>Circuit race · Meadow Vista, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/calaveras-time-trial/" target="_blank" rel="noopener" data-date="2027-05-23" data-near="1" data-month="2027-05">
+        <span class="rdate"><b>23</b>Sun</span><span class="rbody"><strong>Calaveras Time Trial</strong><small>Time trial · Sunol, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/regalado-road-race-6/" target="_blank" rel="noopener" data-date="2027-05-29" data-near="0" data-month="2027-05">
+        <span class="rdate"><b>29</b>Sat</span><span class="rbody"><strong>Regalado Road Race</strong><small>Road race · Oakdale, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-06">June 2027</h3>
+      <a class="race" href="https://ncnca.org/event/dash-for-cash-6/" target="_blank" rel="noopener" data-date="2027-06-12" data-near="1" data-month="2027-06">
+        <span class="rdate"><b>12</b>Sat</span><span class="rbody"><strong>Dash for Cash</strong><small>Criterium · Pleasanton, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span><span class="rtag">Kids race</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-07">July 2027</h3>
+      <a class="race" href="https://ncnca.org/event/helen-pool-fourth-of-july-criterium-3/" target="_blank" rel="noopener" data-date="2027-07-04" data-near="0" data-month="2027-07">
+        <span class="rdate"><b>4</b>Sun</span><span class="rbody"><strong>Helen Pool 4th of July Criterium</strong><small>Criterium · Davis, CA</small><span class="rtags"><span class="rtag">Juniors</span><span class="rtag">Kids race</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/avrt-pescadero-road-race-3/" target="_blank" rel="noopener" data-date="2027-07-17" data-near="1" data-month="2027-07">
+        <span class="rdate"><b>17</b>Sat</span><span class="rbody"><strong>Pescadero Coastal Classic Road Race</strong><small>Road race · Pescadero, CA</small><span class="rtags"><span class="rtag near">Bay Area</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-08">August 2027</h3>
+      <a class="race" href="https://ncnca.org/event/patterson-pass-road-race-6/" target="_blank" rel="noopener" data-date="2027-08-01" data-near="1" data-month="2027-08">
+        <span class="rdate"><b>1</b>Sun</span><span class="rbody"><strong>Patterson Pass Road Race</strong><small>Road race · Tracy, CA</small><span class="rtags"><span class="rtag near">Bay Area</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/shea-center-criterium-3/" target="_blank" rel="noopener" data-date="2027-08-08" data-near="1" data-month="2027-08">
+        <span class="rdate"><b>8</b>Sun</span><span class="rbody"><strong>Shea Center Criterium</strong><small>Criterium · Livermore, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Kids race</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/winters-criterium-2/" target="_blank" rel="noopener" data-date="2027-08-21" data-near="0" data-month="2027-08">
+        <span class="rdate"><b>21</b>Sat</span><span class="rbody"><strong>Winters Criterium</strong><small>Criterium · Winters, CA</small><span class="rtags"></span></span></a>
+      <a class="race" href="https://ncnca.org/event/winters-road-race-4/" target="_blank" rel="noopener" data-date="2027-08-22" data-near="0" data-month="2027-08">
+        <span class="rdate"><b>22</b>Sun</span><span class="rbody"><strong>Winters Road Race</strong><small>Road race · Winters, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <h3 class="rmonth" data-month="2027-09">September 2027</h3>
+      <a class="race" href="https://ncnca.org/event/montage-wellness-sand-city-criterium-3/" target="_blank" rel="noopener" data-date="2027-09-05" data-near="0" data-month="2027-09">
+        <span class="rdate"><b>5</b>Sun</span><span class="rbody"><strong>Montage Wellness – Sand City Criterium</strong><small>Criterium · Sand City, CA</small><span class="rtags"><span class="rtag">Juniors</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/il-giro-di-san-francisco/" target="_blank" rel="noopener" data-date="2027-09-06" data-near="1" data-month="2027-09">
+        <span class="rdate"><b>6</b>Mon</span><span class="rbody"><strong>Il Giro di San Francisco</strong><small>Criterium · San Francisco, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Kids race</span></span></span></a>
+      <a class="race" href="https://ncnca.org/event/oakland-grand-prix-6/" target="_blank" rel="noopener" data-date="2027-09-19" data-near="1" data-month="2027-09">
+        <span class="rdate"><b>19</b>Sun</span><span class="rbody"><strong>Oakland Grand Prix</strong><small>Criterium · Oakland, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Kids race</span></span></span></a>
+    </div>
+    <p class="rnote" id="race-empty" hidden>No more races listed for this season. Check the <a href="https://ncnca.org/events/list/" target="_blank" rel="noopener">NCNCA calendar</a>.</p>
+    <p class="rnote">Race list from the <a href="https://ncnca.org/events/list/" target="_blank" rel="noopener">NCNCA race calendar</a>, December 2026. Dates and details can change, so check the event page before you register.</p>
+  </div>
+</section>
+
 <section class="band comm" id="community">
   <div class="in">
     <div class="head">
@@ -788,6 +893,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
     <nav>
       <a href="#rides">Group rides</a>
       <a href="#routes">Routes</a>
+      <a href="#races">Races</a>
       <a href="#community">Community</a>
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
@@ -906,6 +1012,22 @@ const MONEY = {
     const f = b.dataset.f;
     cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
   }));
+
+  {
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+    const list = document.getElementById('race-list');
+    const races = [...list.querySelectorAll('.race')];
+    races.forEach(r => { if (r.dataset.date < today) r.remove(); });
+    const btns = document.querySelectorAll('#race-filters button');
+    const show = f => {
+      let any = false;
+      list.querySelectorAll('.race').forEach(r => { const on = f === 'all' || r.dataset.near === '1'; r.classList.toggle('hidden', !on); any = any || on; });
+      list.querySelectorAll('.rmonth').forEach(h => h.classList.toggle('hidden', !list.querySelector('.race[data-month="' + h.dataset.month + '"]:not(.hidden)')));
+      document.getElementById('race-empty').hidden = any;
+    };
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.f); }));
+    show('near');
+  }
 
   const cbtns = document.querySelectorAll('#comm-filters button');
   const cgrid = document.getElementById('comm-grid');
