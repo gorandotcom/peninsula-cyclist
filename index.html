@@ -294,10 +294,10 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
 }
 @media (max-width:600px){
   .week{grid-template-columns:minmax(0,1fr);gap:6px}
-  .day{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px}
-  .day b{width:3em}
-  .day .chip{flex:1 1 0}
-  .day .none{margin:0}
+  .day{min-height:0;display:grid;grid-template-columns:3em repeat(2,minmax(0,1fr));gap:6px;align-items:stretch;padding:10px 12px}
+  .day b{grid-row:1 / span 3;align-self:center}
+  .day .chip:last-of-type:nth-of-type(odd){grid-column:span 2}
+  .day .none{margin:0;grid-column:span 2;align-self:center}
   .br{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -305,6 +305,71 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   html{scroll-behavior:auto}
   .btn{transition:none}
 }
+
+/* ===== Preview redesign ===== */
+.hero2{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b2a1f}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.04);animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero2::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,30,.15) 0%,rgba(8,16,30,.25) 40%,rgba(8,16,30,.82) 100%),linear-gradient(90deg,rgba(8,16,30,.55) 0%,rgba(8,16,30,0) 60%);z-index:1}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:clamp(90px,14vh,160px) max(5vw,16px) clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero2 .kicker{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;margin:0 0 14px;color:#ffd7a8}
+.hero2 h1{font-size:clamp(64px,10.5vw,148px);font-weight:800;line-height:.86;max-width:8ch;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero2 .lead{font-size:clamp(18px,1.9vw,22px);max-width:34ch;margin:22px 0 28px;color:rgba(255,255,255,.92)}
+.hero2 .btn.o{border-color:#fff;color:#fff}
+.hero2 .btn.o:hover{background:#fff;color:#10223a}
+.today-card{background:rgba(10,18,32,.55);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px 20px;color:#fff}
+.today-card h2{font-size:26px;margin:0}
+.today-card .sub{margin:2px 0 10px;font-size:14px;color:rgba(255,255,255,.75)}
+.today-card .today-rides{margin:0 0 12px;gap:6px}
+.today-card .today-rides li{background:rgba(255,255,255,.1);padding:8px 12px;font-size:15px;border-radius:10px}
+.today-card .today-rides a{color:#fff}
+.today-card .today-rides small{color:rgba(255,255,255,.7)}
+.today-card .wx{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.today-card .wx-card{background:rgba(255,255,255,.1);padding:10px 12px;border-radius:12px;color:#fff}
+.today-card .wx-card h3{font-size:16px}
+.today-card .wx-card .where,.today-card .wx-card .m{display:none}
+.today-card .wx-card .t{font-size:28px}
+.today-card .wx-card .d{font-size:13px;color:rgba(255,255,255,.8)}
+.today-card .wx-foot{font-size:12px;color:rgba(255,255,255,.65);margin-top:10px}
+.credit{position:absolute;right:max(5vw,16px);bottom:8px;z-index:2;margin:0;font-size:11px;color:rgba(255,255,255,.6)}
+.credit a{color:inherit}
+header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+@media (max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}.hero2{min-height:0}}
+@media (max-width:520px){.today-card .wx{grid-template-columns:minmax(0,1fr)}.today-card .wx-card{display:flex;gap:10px;align-items:baseline}.today-card .wx-card .t{font-size:22px}}
+
+.upnext{background:#10223a;color:#fff;padding:clamp(22px,3vw,34px) max(5vw,16px)}
+.un-grid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:clamp(12px,2vw,22px)}
+.un{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);transition:background .2s,transform .2s}
+.un:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.un-k{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffb38a}
+.un strong{font:800 clamp(30px,3.6vw,46px)/1 "Barlow Condensed",sans-serif}
+.un-m{font-size:15px;color:rgba(255,255,255,.72)}
+.un-noon{background:var(--poppy);color:#1a0a02}
+.un-noon .un-k,.un-noon .un-m{color:rgba(26,10,2,.75)}
+.un-noon:hover{background:#ff7d45}
+@media (max-width:860px){.un-grid{grid-template-columns:minmax(0,1fr)}}
+
+.quote{background:var(--poppy);color:#1a0a02;padding:clamp(48px,7vw,90px) max(5vw,16px);text-align:center}
+.quote p{font:800 clamp(36px,5.6vw,76px)/1 "Barlow Condensed",sans-serif;max-width:20ch;margin:0 auto 18px}
+.quote a{font-weight:600;color:#1a0a02}
+
+.sig-grid{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:640px}
+.sig-card{position:relative;overflow:hidden;border-radius:22px;display:flex;align-items:flex-end;color:#fff;text-decoration:none;min-height:300px;background:#1e4634}
+.sig-card.big{grid-row:1/3}
+.sig-card img,.sig-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sig-card:hover img,.sig-card:hover .sig-art{transform:scale(1.05)}
+.sig-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,30,0) 35%,rgba(8,16,30,.85) 100%)}
+.sig-txt{position:relative;z-index:1;padding:24px 26px}
+.sig-txt h3{font-size:clamp(34px,4vw,52px);line-height:.95;margin:10px 0 6px}
+.sig-txt p{margin:0 0 10px;max-width:38ch;color:rgba(255,255,255,.88)}
+.sig-txt .lvl{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.sig-txt .go{font-weight:600;color:#ffb38a}
+@media (max-width:860px){.sig-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0}.sig-card.big{grid-row:auto;min-height:420px}}
+
+.head h2{font-size:clamp(40px,5.6vw,64px);line-height:.95}
+.more-races{margin-top:18px;color:var(--ink)}
+.rlist.open+.more-races{display:none}
+@media (prefers-reduced-motion:reduce){.hero-img{animation:none;transform:none}.sig-card img,.sig-art{transition:none}}
 </style>
 <script data-goatcounter="https://peninsulacyclist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -330,108 +395,53 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="copy">
-    <h1>Ride the Peninsula</h1>
-    <p class="lead">Group rides, legendary climbs, and a community of riders across the SF Peninsula and South Bay, from Foothill Expressway to the redwoods of Skyline Boulevard.</p>
-    <p class="towns">Palo Alto · Los Altos · Woodside · Portola Valley · Skyline</p>
-    <div class="ctas">
-      <a href="#rides" class="btn p">Find a group ride</a>
-      <a href="#routes" class="btn o">Browse routes</a>
+<section class="hero2" id="top">
+  <img class="hero-img" src="img/hills84.jpg" alt="Golden hills and redwoods along Highway 84 between San Gregorio and La Honda" fetchpriority="high">
+  <div class="hero-in">
+    <div class="copy">
+      <p class="kicker">Palo Alto · Woodside · Skyline · the Coast</p>
+      <h1>Ride the Peninsula</h1>
+      <p class="lead">Group rides, legendary climbs and the people who ride them, from Foothill Expressway to the redwoods of Skyline Boulevard.</p>
+      <div class="ctas">
+        <a href="#rides" class="btn p">Find a group ride</a>
+        <a href="#routes" class="btn o">Browse routes</a>
+      </div>
     </div>
-  </div>
-
-  <svg class="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: fog over the Santa Cruz Mountains, redwoods along Skyline, golden hills and a cyclist climbing switchbacks">
-    <defs>
-      <g id="tree">
-        <path d="M0 0 C-2 -18 -10 -30 -8 -46 C-7 -62 -3 -78 0 -100 C3 -78 7 -62 8 -46 C10 -30 2 -18 0 0Z" fill="var(--wood)"/>
-        <path d="M0 0 C2 -18 10 -30 8 -46 C7 -62 3 -78 0 -100Z" fill="var(--wood-lt)"/>
-      </g>
-      <g id="poppy">
-        <path d="M0 0 C-6 -4 -7 -11 0 -9 C7 -11 6 -4 0 0Z" fill="var(--poppy)"/>
-        <path d="M0 0 L0 10" stroke="var(--forest)" stroke-width="1.5"/>
-      </g>
-    </defs>
-
-    <circle cx="1110" cy="160" r="84" fill="var(--sun)"/>
-    <circle cx="1110" cy="160" r="124" fill="var(--sun)" opacity=".35"/>
-
-    <path d="M0 300 C180 230 360 262 540 226 S880 198 1060 240 S1330 214 1440 250 V560 H0Z" fill="var(--far)"/>
-
-    <g class="fog">
-      <ellipse cx="260" cy="300" rx="320" ry="30" fill="var(--fog)" opacity=".75"/>
-      <ellipse cx="760" cy="290" rx="300" ry="24" fill="var(--fog)" opacity=".6"/>
-      <ellipse cx="1260" cy="298" rx="340" ry="28" fill="var(--fog)" opacity=".7"/>
-      <ellipse cx="1700" cy="294" rx="300" ry="26" fill="var(--fog)" opacity=".6"/>
-    </g>
-
-    <path d="M0 362 C240 304 520 332 760 302 S1160 290 1440 332 V560 H0Z" fill="var(--forest)"/>
-    <g>
-      <use href="#tree" transform="translate(70 352) scale(.62)"/>
-      <use href="#tree" transform="translate(110 344) scale(.8)"/>
-      <use href="#tree" transform="translate(150 338) scale(.58)"/>
-      <use href="#tree" transform="translate(300 326) scale(.7)"/>
-      <use href="#tree" transform="translate(336 324) scale(.95)"/>
-      <use href="#tree" transform="translate(372 324) scale(.66)"/>
-      <use href="#tree" transform="translate(560 320) scale(.6)"/>
-      <use href="#tree" transform="translate(640 314) scale(.85)"/>
-      <use href="#tree" transform="translate(676 312) scale(.6)"/>
-      <use href="#tree" transform="translate(860 302) scale(.7)"/>
-      <use href="#tree" transform="translate(900 300) scale(1)"/>
-      <use href="#tree" transform="translate(940 300) scale(.72)"/>
-      <use href="#tree" transform="translate(1200 306) scale(.66)"/>
-      <use href="#tree" transform="translate(1240 310) scale(.9)"/>
-      <use href="#tree" transform="translate(1380 324) scale(.6)"/>
-    </g>
-    <text class="sky" x="466" y="292" text-anchor="middle">Skyline Blvd</text>
-    <text class="sky" x="768" y="280" text-anchor="middle">Pacific fog</text>
-
-    <path d="M0 430 C280 368 560 404 820 372 S1240 384 1440 404 V560 H0Z" fill="var(--hill)"/>
-    <path d="M820 372 C700 420 620 470 560 560 H0 V430 C280 368 560 404 820 372Z" fill="var(--hill-sh)" opacity=".35"/>
-
-    <path d="M300 560 C430 520 640 510 720 488 C800 466 600 458 560 444 C520 430 700 420 820 404 C900 394 980 390 1060 380" fill="none" stroke="var(--road)" stroke-width="22" stroke-linecap="round"/>
-    <path d="M300 560 C430 520 640 510 720 488 C800 466 600 458 560 444 C520 430 700 420 820 404 C900 394 980 390 1060 380" fill="none" stroke="var(--lane)" stroke-width="2" stroke-dasharray="14 12"/>
-    <text x="880" y="430">Old La Honda Rd</text>
-
-    <g transform="translate(652 500) scale(1.15)" stroke="var(--rider)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <circle cx="-15" cy="-10" r="10" stroke-width="2.6"/>
-      <circle cx="15" cy="-10" r="10" stroke-width="2.6"/>
-      <path d="M-15 -10 L-3 -10 L9 -24 L-6 -24 Z M-3 -10 L-8 -27 M9 -24 L15 -10 M9 -24 L10 -29 L14 -29" stroke-width="2.4"/>
-      <path d="M-7 -29 L6 -38" stroke="var(--poppy)" stroke-width="7"/>
-      <path d="M6 -38 L11 -29" stroke-width="3"/>
-      <path d="M-6 -28 L1 -17 L-3 -10" stroke-width="3.4"/>
-      <circle cx="10" cy="-43" r="4.6" fill="var(--rider)" stroke="none"/>
-    </g>
-
-    <path d="M0 498 C260 470 520 520 780 492 S1200 470 1440 500 V560 H0Z" fill="var(--near)"/>
-    <path d="M1440 500 C1200 470 1020 488 900 520 C1000 540 1300 540 1440 540Z" fill="var(--near-sh)" opacity=".5"/>
-    <g>
-      <use href="#poppy" transform="translate(120 520)"/>
-      <use href="#poppy" transform="translate(150 530) scale(.8)"/>
-      <use href="#poppy" transform="translate(186 516)"/>
-      <use href="#poppy" transform="translate(990 516) scale(.9)"/>
-      <use href="#poppy" transform="translate(1030 528)"/>
-      <use href="#poppy" transform="translate(1290 512) scale(1.1)"/>
-      <use href="#poppy" transform="translate(1330 526) scale(.8)"/>
-    </g>
-  </svg>
-</section>
-
-<section class="today" id="today" aria-labelledby="today-h">
-  <div class="in">
-    <div>
+    <aside class="today-card" id="today" aria-labelledby="today-h">
       <h2 id="today-h">Riding today?</h2>
       <p class="sub" id="today-date">Today's group rides and conditions.</p>
       <ul class="today-rides" id="today-rides"></ul>
-    </div>
-    <div class="wx" id="wx">
-      <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/91,89/forecast/hourly"><h3>Flats</h3><div class="where">Palo Alto · Foothill Expwy</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
-      <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/87,87/forecast/hourly"><h3>Hills</h3><div class="where">Skyline · Woodside hills</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
-      <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/82,85/forecast/hourly"><h3>Coast</h3><div class="where">Pescadero · Hwy 1</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
+      <div class="wx" id="wx">
+        <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/91,89/forecast/hourly"><h3>Flats</h3><div class="where">Palo Alto · Foothill Expwy</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div><div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/87,87/forecast/hourly"><h3>Hills</h3><div class="where">Skyline · Woodside hills</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div><div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/82,85/forecast/hourly"><h3>Coast</h3><div class="where">Pescadero · Hwy 1</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
+      </div>
       <p class="wx-foot"><span id="sunset"></span> Forecasts from the <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">National Weather Service</a>. New to group rides? Read the <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>.</p>
-    </div>
+    </aside>
+  </div>
+  <p class="credit">Hwy 84 near La Honda · Photo: BrennodAloisi, <a href="https://commons.wikimedia.org/wiki/File:Highway_84_between_San_Gregorio_and_La_Honda_-_September_2013.png" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+</section>
+
+<section class="upnext" aria-label="Up next">
+  <div class="in un-grid">
+    <a class="un un-noon" id="un-noon" href="#noon">
+      <span class="un-k">Next Noon Ride long route</span>
+      <strong id="un-noon-route">Posted each week</strong>
+      <span class="un-m" id="un-noon-meta">Tuesday and Thursday routes appear here as soon as they're announced.</span>
+    </a>
+    <a class="un un-race" id="un-race" href="#races">
+      <span class="un-k">Next race</span>
+      <strong id="un-race-name">2027 race calendar</strong>
+      <span class="un-m" id="un-race-meta">Road races, crits and time trials across Northern California.</span>
+    </a>
+    <a class="un un-sun" href="#today">
+      <span class="un-k">Daylight</span>
+      <strong id="un-sun">Sunset</strong>
+      <span class="un-m">Bring lights after dark. Fog rolls in fast on Skyline.</span>
+    </a>
   </div>
 </section>
+
+
+
 
 <section class="band" id="rides">
   <div class="in">
@@ -544,10 +554,42 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
   </aside>
 </div>
 
+<section class="quote" aria-label="Quote">
+  <div class="in"><p>“Every rider on the Peninsula knows their Old La Honda time.”</p><a href="https://www.strava.com/segments/8109834" target="_blank" rel="noopener">What's yours? See the leaderboard →</a></div>
+</section>
+
+<section class="band sig" id="signature">
+  <div class="in">
+    <div class="head">
+      <h2>Three rides that define the Peninsula</h2>
+      <p>Redwood switchbacks, the open coast and the classic Stanford loop.</p>
+    </div>
+    <div class="sig-grid">
+      <a class="sig-card big" href="routes/old-la-honda.html">
+        <svg class="sig-art" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="700" fill="#1e4634"/>
+          <g fill="#2d5a45"><path d="M20 250 l26 -110 l26 110z"/><path d="M90 220 l26 -110 l26 110z"/><path d="M470 240 l26 -110 l26 110z"/><path d="M540 210 l26 -110 l26 110z"/><path d="M40 420 l26 -110 l26 110z"/><path d="M500 440 l26 -110 l26 110z"/><path d="M110 560 l26 -110 l26 110z"/><path d="M430 600 l26 -110 l26 110z"/><path d="M250 180 l26 -110 l26 110z"/><path d="M330 330 l26 -110 l26 110z"/></g>
+          <path d="M120 700 C120 600 470 640 470 560 S120 500 130 420 S470 380 470 300 S180 260 200 170 S420 120 400 40" fill="none" stroke="#4b5058" stroke-width="34" stroke-linecap="round"/>
+          <path d="M120 700 C120 600 470 640 470 560 S120 500 130 420 S470 380 470 300 S180 260 200 170 S420 120 400 40" fill="none" stroke="#fbe08a" stroke-width="3" stroke-dasharray="16 14"/>
+        </svg>
+        <div class="sig-txt"><span class="lvl intermediate">Intermediate</span><h3>Old La Honda</h3><p>Every rider on the Peninsula knows their OLH time. 3.1 mi · 1,275 ft · 7.8%.</p><span class="go">Route guide →</span></div>
+      </a>
+      <a class="sig-card" href="routes/big-coast-loop.html">
+        <img src="img/pescadero.jpg" alt="Riders with bikes at Pescadero State Beach on Highway 1" loading="lazy">
+        <div class="sig-txt"><span class="lvl epic">Epic</span><h3>Big Coast Loop</h3><p>South along Highway 1 to Pescadero, then back over the mountains.</p><span class="go">Route guide →</span></div>
+      </a>
+      <a class="sig-card" href="routes/stanford-dish-foothill-flats.html">
+        <img src="img/dish.jpg" alt="The Stanford Dish and foothills at dusk" loading="lazy">
+        <div class="sig-txt"><span class="lvl easy">Easy</span><h3>Stanford Dish &amp; Foothill</h3><p>A friendly 12–15 mi loop. A good warm-up or first group-ride route.</p><span class="go">Route guide →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="band routes" id="routes">
   <div class="in">
     <div class="head">
-      <h2>Classic climbs and loops</h2>
+      <h2>All climbs and loops</h2>
       <p>From easy bay-flat spins to the region's defining hill-country epics.</p>
     </div>
     <div class="filters" id="route-filters">
@@ -717,6 +759,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <a class="race" href="https://ncnca.org/event/oakland-grand-prix-6/" target="_blank" rel="noopener" data-date="2027-09-19" data-near="1" data-month="2027-09">
         <span class="rdate"><b>19</b>Sun</span><span class="rbody"><strong>Oakland Grand Prix</strong><small>Criterium · Oakland, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Kids race</span></span></span></a>
     </div>
+    <button class="btn o more-races" id="race-more" type="button">Show all races</button>
     <p class="rnote" id="race-empty" hidden>No more races listed for this season. Check the <a href="https://ncnca.org/events/list/" target="_blank" rel="noopener">NCNCA calendar</a>.</p>
     <p class="rnote">Race list from the <a href="https://ncnca.org/events/list/" target="_blank" rel="noopener">NCNCA race calendar</a>, December 2026. Dates and details can change, so check the event page before you register.</p>
   </div>
@@ -875,10 +918,10 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <a href="#rides" class="btn p">Get started</a>
     </div>
     <div class="figs">
-      <div class="fig"><b>5</b><span>Weekly group rides</span></div>
+      <div class="fig"><b>7</b><span>Weekly group rides</span></div>
       <div class="fig"><b>8</b><span>Signature routes</span></div>
-      <div class="fig"><b>4</b><span>Local bike shops</span></div>
-      <div class="fig"><b>3</b><span>Rider cafés</span></div>
+      <div class="fig"><b>9</b><span>Local bike shops</span></div>
+      <div class="fig"><b>30</b><span>Races in 2027</span></div>
     </div>
   </div>
 </section>
@@ -898,7 +941,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:14px}
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
     </nav>
-    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · <a data-mail="Hello" href="#advertise">Contact</a></small>
+    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
   </div>
 </footer>
 
@@ -1021,11 +1064,15 @@ const MONEY = {
     const btns = document.querySelectorAll('#race-filters button');
     const show = f => {
       let any = false;
-      list.querySelectorAll('.race').forEach(r => { const on = f === 'all' || r.dataset.near === '1'; r.classList.toggle('hidden', !on); any = any || on; });
+      let k = 0; const lim = list.classList.contains('open') ? 1e9 : 6;
+      list.querySelectorAll('.race').forEach(r => { let on = f === 'all' || r.dataset.near === '1'; if (on) { k++; if (k > lim) on = false; } r.classList.toggle('hidden', !on); any = any || on; });
+      document.getElementById('race-more').hidden = k <= 6 || list.classList.contains('open');
       list.querySelectorAll('.rmonth').forEach(h => h.classList.toggle('hidden', !list.querySelector('.race[data-month="' + h.dataset.month + '"]:not(.hidden)')));
       document.getElementById('race-empty').hidden = any;
     };
-    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.f); }));
+    let cur = 'all';
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); cur = b.dataset.f; show(cur); }));
+    document.getElementById('race-more').addEventListener('click', () => { list.classList.add('open'); show(cur); });
     show('all');
   }
 
@@ -1070,7 +1117,9 @@ const MONEY = {
     6: [['Pen Velo', '8:15 AM', '#penvelo', 'Cañada Rd at Hwy 92, Belmont'], ['Spectrum Ride', '9:00 AM', 'rides/spectrum-ride.html', 'Hollenbeck & Homestead, Sunnyvale'], ['Roasters Ride', '9:00 AM', '#roasters', 'Java Hut, Fairfax (Marin)']]
   };
   const list = document.getElementById('today-rides');
-  const rides = SCHED[dow] || [];
+  // Evening rides marked "daylight saving months" only show while Pacific daylight time is in effect.
+  const isDST = /PDT/.test(new Date().toLocaleTimeString('en-US', { timeZone: TZ, timeZoneName: 'short' }));
+  const rides = (SCHED[dow] || []).filter(r => isDST || !/daylight saving/.test(r[1]));
   const week = (typeof NOON_WEEK !== 'undefined') ? NOON_WEEK : [];
   if (!rides.length) {
     list.innerHTML = '<li>No group ride listed today. <a href="#routes">Pick a route</a> and ride your own.</li>';
@@ -1122,6 +1171,33 @@ const MONEY = {
       set('.m', '');
     }
   });
+}
+</script>
+
+<script>
+/* ===== Up next band (preview) ===== */
+{
+  const TZ = 'America/Los_Angeles';
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: TZ });
+  const days = iso => Math.round((new Date(iso + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5);
+  const when = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
+  const wk = (typeof NOON_WEEK !== 'undefined' ? NOON_WEEK : []).filter(r => r.date >= today && r.route && r.route !== 'No ride');
+  if (wk.length) {
+    const r = wk[0];
+    const d = new Date(r.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' });
+    document.getElementById('un-noon-route').textContent = r.route;
+    document.getElementById('un-noon-meta').textContent = d + ', ' + when(days(r.date)) + (r.miles ? ' · ' + r.miles + ' mi' : '') + (r.gain ? ' · ~' + r.gain + ' ft' : '');
+  }
+  const race = document.querySelector('#race-list .race');
+  if (race) {
+    document.getElementById('un-race').href = race.href; document.getElementById('un-race').target = '_blank';
+    document.getElementById('un-race-name').textContent = race.querySelector('strong').textContent;
+    const n = days(race.dataset.date);
+    const dt = new Date(race.dataset.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    document.getElementById('un-race-meta').textContent = dt + ' · ' + when(n) + ' · ' + race.querySelector('small').textContent;
+  }
+  const ss = document.getElementById('sunset').textContent.replace(/\.$/, '');
+  if (ss) document.getElementById('un-sun').textContent = ss.replace('Sunset ', 'Sunset ');
 }
 </script>
 </body>
