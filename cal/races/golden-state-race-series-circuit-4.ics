@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Golden State Race Series – Circuit
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-golden-state-race-series-circuit-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Golden State Race Series – Circuit
+LOCATION:Rancho Cordova\, CA
+DESCRIPTION:Circuit race on the NCNCA calendar. Details and registration: 
+ https://ncnca.org/event/golden-state-race-series-circuit-4/
+URL:https://ncnca.org/event/golden-state-race-series-circuit-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

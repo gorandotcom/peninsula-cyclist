@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pescadero Coastal Classic Road Race
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-avrt-pescadero-road-race-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Pescadero Coastal Classic Road Race
+LOCATION:Pescadero\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/avrt-pescadero-road-race-3/
+URL:https://ncnca.org/event/avrt-pescadero-road-race-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

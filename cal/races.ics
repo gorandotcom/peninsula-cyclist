@@ -1,0 +1,372 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NorCal road races (Peninsula Cyclist)
+X-WR-TIMEZONE:America/Los_Angeles
+X-WR-CALDESC:Road races\, crits and time trials from the NCNCA calendar\, 
+ via peninsulacyclist.com
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:race-race-dynamics-academy@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Race Dynamics Academy #1
+LOCATION:Livermore\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/race-dynamics-academy/
+URL:https://ncnca.org/event/race-dynamics-academy/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-cal-aggie-criterium-2@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Cal Aggie Criterium
+LOCATION:Sacramento\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/cal-aggie-criterium-2/
+URL:https://ncnca.org/event/cal-aggie-criterium-2/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-uc-davis-flatlands-circuit-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:UC Davis Flatlands
+LOCATION:Davis\, CA
+DESCRIPTION:Circuit race on the NCNCA calendar. Details and registration: 
+ https://ncnca.org/event/uc-davis-flatlands-circuit-3/
+URL:https://ncnca.org/event/uc-davis-flatlands-circuit-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-race-dynamics-academy-2@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Race Dynamics Academy #2
+LOCATION:Livermore\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/race-dynamics-academy-2/
+URL:https://ncnca.org/event/race-dynamics-academy-2/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-cantua-creek-road-race-7@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Cantua Creek Road Race
+LOCATION:Coalinga\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/cantua-creek-road-race-7/
+URL:https://ncnca.org/event/cantua-creek-road-race-7/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-copper-valley-circuit-race-7@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Copper Valley Circuit Race
+LOCATION:Copperopolis\, CA
+DESCRIPTION:Circuit race on the NCNCA calendar. Details and registration: 
+ https://ncnca.org/event/copper-valley-circuit-race-7/
+URL:https://ncnca.org/event/copper-valley-circuit-race-7/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-snelling-road-race-6@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Snelling Road Race
+LOCATION:Snelling\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/snelling-road-race-6/
+URL:https://ncnca.org/event/snelling-road-race-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-sgw-land-park-criterium-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:SGW Land Park Criterium
+LOCATION:Sacramento\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/sgw-land-park-criterium-4/
+URL:https://ncnca.org/event/sgw-land-park-criterium-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-sgw-bariani-road-race-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Bariani Road Race
+LOCATION:Zamora\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/sgw-bariani-road-race-4/
+URL:https://ncnca.org/event/sgw-bariani-road-race-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-los-gatos-roofing-cats-hill-classic@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Los Gatos Roofing Cat’s Hill Classic
+LOCATION:Los Gatos\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/los-gatos-roofing-cats-hill-classic/
+URL:https://ncnca.org/event/los-gatos-roofing-cats-hill-classic/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-santa-cruz-classic-criterium-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Santa Cruz Classic Criterium
+LOCATION:Santa Cruz\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/santa-cruz-classic-criterium-4/
+URL:https://ncnca.org/event/santa-cruz-classic-criterium-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-copperopolis-road-race-6@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Copperopolis Road Race
+LOCATION:Milton\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/copperopolis-road-race-6/
+URL:https://ncnca.org/event/copperopolis-road-race-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-berkeley-hills-road-race-7@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Berkeley Hills Road Race
+LOCATION:Orinda\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/berkeley-hills-road-race-7/
+URL:https://ncnca.org/event/berkeley-hills-road-race-7/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-berkeley-streets-criterium-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Berkeley Streets Criterium
+LOCATION:Berkeley\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/berkeley-streets-criterium-3/
+URL:https://ncnca.org/event/berkeley-streets-criterium-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-golden-state-race-series-time-trial-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Golden State Race Series – Time Trial
+LOCATION:Rancho Cordova\, CA
+DESCRIPTION:Time trial on the NCNCA calendar. Details and registration: ht
+ tps://ncnca.org/event/golden-state-race-series-time-trial-4/
+URL:https://ncnca.org/event/golden-state-race-series-time-trial-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-golden-state-race-series-criterium-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Golden State Race Series – Criterium
+LOCATION:Rancho Cordova\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/golden-state-race-series-criterium-4/
+URL:https://ncnca.org/event/golden-state-race-series-criterium-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-golden-state-race-series-circuit-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Golden State Race Series – Circuit
+LOCATION:Rancho Cordova\, CA
+DESCRIPTION:Circuit race on the NCNCA calendar. Details and registration: 
+ https://ncnca.org/event/golden-state-race-series-circuit-4/
+URL:https://ncnca.org/event/golden-state-race-series-circuit-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-winchester-circuit-race-8@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Winchester Circuit Race
+LOCATION:Meadow Vista\, CA
+DESCRIPTION:Circuit race on the NCNCA calendar. Details and registration: 
+ https://ncnca.org/event/winchester-circuit-race-8/
+URL:https://ncnca.org/event/winchester-circuit-race-8/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-calaveras-time-trial@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Calaveras Time Trial
+LOCATION:Sunol\, CA
+DESCRIPTION:Time trial on the NCNCA calendar. Details and registration: ht
+ tps://ncnca.org/event/calaveras-time-trial/
+URL:https://ncnca.org/event/calaveras-time-trial/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-regalado-road-race-6@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:Regalado Road Race
+LOCATION:Oakdale\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/regalado-road-race-6/
+URL:https://ncnca.org/event/regalado-road-race-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-dash-for-cash-6@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:Dash for Cash
+LOCATION:Pleasanton\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/dash-for-cash-6/
+URL:https://ncnca.org/event/dash-for-cash-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-helen-pool-fourth-of-july-criterium-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Helen Pool 4th of July Criterium
+LOCATION:Davis\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/helen-pool-fourth-of-july-criterium-3/
+URL:https://ncnca.org/event/helen-pool-fourth-of-july-criterium-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-avrt-pescadero-road-race-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Pescadero Coastal Classic Road Race
+LOCATION:Pescadero\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/avrt-pescadero-road-race-3/
+URL:https://ncnca.org/event/avrt-pescadero-road-race-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-patterson-pass-road-race-6@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Patterson Pass Road Race
+LOCATION:Tracy\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/patterson-pass-road-race-6/
+URL:https://ncnca.org/event/patterson-pass-road-race-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-shea-center-criterium-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:Shea Center Criterium
+LOCATION:Livermore\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/shea-center-criterium-3/
+URL:https://ncnca.org/event/shea-center-criterium-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-winters-criterium-2@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:Winters Criterium
+LOCATION:Winters\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/winters-criterium-2/
+URL:https://ncnca.org/event/winters-criterium-2/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-winters-road-race-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270822
+DTEND;VALUE=DATE:20270823
+SUMMARY:Winters Road Race
+LOCATION:Winters\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/winters-road-race-4/
+URL:https://ncnca.org/event/winters-road-race-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-montage-wellness-sand-city-criterium-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:Montage Wellness – Sand City Criterium
+LOCATION:Sand City\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/montage-wellness-sand-city-criterium-3/
+URL:https://ncnca.org/event/montage-wellness-sand-city-criterium-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-il-giro-di-san-francisco@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:Il Giro di San Francisco
+LOCATION:San Francisco\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/il-giro-di-san-francisco/
+URL:https://ncnca.org/event/il-giro-di-san-francisco/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:race-oakland-grand-prix-6@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270919
+DTEND;VALUE=DATE:20270920
+SUMMARY:Oakland Grand Prix
+LOCATION:Oakland\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/oakland-grand-prix-6/
+URL:https://ncnca.org/event/oakland-grand-prix-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

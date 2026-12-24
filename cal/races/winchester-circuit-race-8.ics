@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Winchester Circuit Race
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-winchester-circuit-race-8@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Winchester Circuit Race
+LOCATION:Meadow Vista\, CA
+DESCRIPTION:Circuit race on the NCNCA calendar. Details and registration: 
+ https://ncnca.org/event/winchester-circuit-race-8/
+URL:https://ncnca.org/event/winchester-circuit-race-8/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -35,6 +35,7 @@ ul.tips li{margin:6px 0}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding:0;list-style:none}
 .more a{display:block;background:var(--card);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:600}
 .more a:hover{outline:2px solid var(--poppy)}
+.more a small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}
 .tip{margin-top:36px;background:var(--gold-card);border-radius:16px;padding:16px 20px}
 .tip p{margin:0 0 8px;font-weight:600}
 .note{font-size:15px;color:var(--muted)}

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SGW Land Park Criterium
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-sgw-land-park-criterium-4@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:SGW Land Park Criterium
+LOCATION:Sacramento\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/sgw-land-park-criterium-4/
+URL:https://ncnca.org/event/sgw-land-park-criterium-4/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

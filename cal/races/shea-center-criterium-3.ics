@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shea Center Criterium
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-shea-center-criterium-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:Shea Center Criterium
+LOCATION:Livermore\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/shea-center-criterium-3/
+URL:https://ncnca.org/event/shea-center-criterium-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

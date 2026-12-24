@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Copperopolis Road Race
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-copperopolis-road-race-6@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Copperopolis Road Race
+LOCATION:Milton\, CA
+DESCRIPTION:Road race on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/copperopolis-road-race-6/
+URL:https://ncnca.org/event/copperopolis-road-race-6/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

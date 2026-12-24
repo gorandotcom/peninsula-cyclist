@@ -23,7 +23,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hills84.jpg" imagesrcset="img/hills84-1000.jpg 1000w, img/hills84-1600.jpg 1600w, img/hills84.jpg 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{
   color-scheme:light dark;
@@ -228,6 +231,19 @@ nav a:hover{background:var(--card)}
 .rnote{color:var(--muted);font-size:14px;margin-top:22px}
 .rnote a{color:inherit}
 
+/* Calendar buttons */
+.calbtn{display:inline-flex;align-items:center;gap:7px;margin-top:12px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.calbtn:hover,.rcal:hover,.calbtn[aria-expanded=true],.rcal[aria-expanded=true]{border-color:var(--poppy)}
+.filters .calbtn.sub{margin:0 0 0 auto}
+.rwrap{position:relative}
+.rwrap .race{padding-right:56px}
+.rcal{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+#calpop{position:absolute;z-index:60;min-width:220px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column}
+#calpop[hidden]{display:none}
+#calpop a{padding:11px 12px;border-radius:9px;color:inherit;text-decoration:none;font-weight:600;font-size:15px}
+#calpop a:hover,#calpop a:focus{background:var(--bg);outline:none}
+@media (max-width:560px){.filters .calbtn.sub{margin:4px 0 0;width:100%;justify-content:center}}
+
 /* Ads & sponsorship */
 .adband{padding:clamp(20px,3vw,32px) max(5vw,16px)}
 .ad{max-width:1240px;margin:0 auto;border:2px dashed var(--line);border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;background:var(--card);min-height:110px}
@@ -387,6 +403,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <a href="#routes">Routes</a>
       <a href="#races">Races</a>
       <a href="#community">Community</a>
+      <a href="guides/visiting.html">Visiting?</a>
       <a href="#gear">Gear</a>
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
@@ -396,7 +413,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
 </header>
 
 <section class="hero2" id="top">
-  <img class="hero-img" src="img/hills84.jpg" alt="Golden hills and redwoods along Highway 84 between San Gregorio and La Honda" fetchpriority="high">
+  <img class="hero-img" src="img/hills84.jpg" srcset="img/hills84-1000.jpg 1000w, img/hills84-1600.jpg 1600w, img/hills84.jpg 2000w" sizes="100vw" width="2000" height="1344" decoding="async" alt="Golden hills and redwoods along Highway 84 between San Gregorio and La Honda" fetchpriority="high">
   <div class="hero-in">
     <div class="copy">
       <p class="kicker">Palo Alto · Woodside · Skyline · the Coast</p>
@@ -447,7 +464,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
   <div class="in">
     <div class="head">
       <h2>Ride with locals</h2>
-      <p>Long-running local drop rides and social spins, led by neighborhood clubs and shops from Sunnyvale to San Francisco. New to group rides? Start with our <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>.</p>
+      <p>Long-running local drop rides and social spins, led by neighborhood clubs and shops from Sunnyvale to San Francisco. New to group rides? Start with our <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>. Visiting from out of town? <a href="guides/visiting.html">Start here</a>.</p>
     </div>
 
     <div class="week" aria-label="Weekly group ride calendar">
@@ -467,6 +484,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <h3>The Morning Ride</h3>
           <p class="where">Starbucks, Downtown Los Altos / Sand Hill Rd &amp; Pasteur Dr, Palo Alto</p>
           <p>Fast-paced regroup ride climbing Sand Hill Rd toward I-280, with sprints and a Page Mill climb before descending through Los Altos Hills.</p>
+          <button type="button" class="calbtn" data-ride="morning" data-ics="cal/rides/morning.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Morning+Ride&amp;dates=20261229T061000%2F20261229T081000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU%2CTH&amp;location=Starbucks%2C+Downtown+Los+Altos%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2F%23morning&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
 
@@ -476,6 +494,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <h3>The Valley Ride</h3>
           <p class="where">Peet's Coffee, Los Altos</p>
           <p>A hammer-fest through Woodside and Portola Valley with sprints at the town line, a climb up to Huddart Park, and finishing efforts on Sand Hill and Page Mill.</p>
+          <button type="button" class="calbtn" data-ride="valley" data-ics="cal/rides/valley.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Valley+Ride&amp;dates=20270317T180000%2F20270317T200000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DWE%3BUNTIL%3D20271103T235959Z&amp;location=Peet%27s+Coffee%2C+Los+Altos%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2F%23valley&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
 
@@ -485,6 +504,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <h3>The Spectrum Ride</h3>
           <p class="where">Hollenbeck &amp; Homestead, Sunnyvale</p>
           <p>A fast pack ride along Foothill Expressway to Page Mill and Arastradero. Demands sharp pack skills, and is known for a brisk pace and hard-fought sprints. <a href="rides/spectrum-ride.html">Spectrum Ride guide, route and GPX →</a></p>
+          <button type="button" class="calbtn" data-ride="spectrum" data-ics="cal/rides/spectrum.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Spectrum+Ride&amp;dates=20270102T090000%2F20270102T110000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA&amp;location=Hollenbeck+Ave+%26+Homestead+Rd%2C+Sunnyvale%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fspectrum-ride.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
 
@@ -500,6 +520,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
               <div class="wr"><b>Tue</b><div><span>Not announced yet. Routes are posted on the Noon Ride Strava club and Facebook group.</span></div></div>
               <div class="wr"><b>Thu</b><div><span>Not announced yet.</span></div></div>
             </div>
+            <button type="button" class="calbtn" data-ride="noon" data-ics="cal/rides/noon.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Noon+Ride&amp;dates=20261228T120000%2F20261228T140000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO%2CTU%2CWE%2CTH%2CFR&amp;location=Page+Mill+Rd+%26+Old+Page+Mill+Rd%2C+Palo+Alto%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fnoon-ride.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
             <p class="noon-tip" data-tip-wrap hidden>Ride the Noon Ride often? These weekly routes are kept up to date for free. <a href="#advertise" data-tip target="_blank" rel="noopener">☕ Buy us a coffee</a></p>
           </div>
           <div class="bars" aria-label="Noon Ride route options by distance">
@@ -521,6 +542,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <h3>The Egan Ride</h3>
           <p class="where">Los Altos Chamber of Commerce, downtown Los Altos · rolls 6:05 PM</p>
           <p>A social but competitive hill-climbing ride: charge each climb, regroup at the top, then roll easy to the next one. A new route every week through Los Altos Hills, Portola Valley and Woodside, up to about 2,500 ft. If you can climb Old La Honda in around 25 minutes, you'll keep up. Runs Tuesdays during daylight saving time; off-season, a monthly Sunday ride at 9 AM from the same spot. <a href="rides/egan-ride.html">Egan Ride guide →</a></p>
+          <button type="button" class="calbtn" data-ride="egan" data-ics="cal/rides/egan.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Egan+Ride&amp;dates=20270316T180000%2F20270316T200000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU%3BUNTIL%3D20271102T235959Z&amp;location=Los+Altos+Chamber+of+Commerce%2C+Los+Altos%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fegan-ride.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
 
@@ -530,6 +552,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <h3>Pen Velo Rides</h3>
           <p class="where">North end of Cañada Rd at Hwy 92, Belmont</p>
           <p><b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Guests are welcome with a signed waiver. <a href="rides/pen-velo.html">Pen Velo rides guide →</a></p>
+          <button type="button" class="calbtn" data-ride="penvelo" data-ics="cal/rides/penvelo.ics" data-g="[[&quot;Google: Saturday ride&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pen+Velo+Saturday+ride&amp;dates=20270102T081500%2F20270102T101500&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA&amp;location=Ca%C3%B1ada+Rd+%26+Hwy+92%2C+Belmont%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fpen-velo.html&quot;], [&quot;Google: Sunday ride&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pen+Velo+Sunday+ride&amp;dates=20270103T080000%2F20270103T100000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSU&amp;location=Ca%C3%B1ada+Rd+%26+Hwy+92%2C+Belmont%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fpen-velo.html&quot;], [&quot;Google: Evening ride&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pen+Velo+evening+ride&amp;dates=20270316T180000%2F20270316T200000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU%2CTH%3BUNTIL%3D20270916T235959Z&amp;location=Ca%C3%B1ada+Rd+%26+Hwy+92%2C+Belmont%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fpen-velo.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
 
@@ -539,6 +562,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <h3>Roasters Ride</h3>
           <p class="where">Java Hut, Fairfax (Marin) · also departs Golden Gate Bridge Plaza 8:10 AM</p>
           <p>A road-race simulation over White's Hill and the Point Reyes / Olema rollers, worth the drive north for Peninsula riders chasing a bigger day out.</p>
+          <button type="button" class="calbtn" data-ride="roasters" data-ics="cal/rides/roasters.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Roasters+Ride&amp;dates=20270102T090000%2F20270102T110000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA&amp;location=Java+Hut%2C+Fairfax%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2F%23roasters&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
     </div>
@@ -575,11 +599,11 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
         <div class="sig-txt"><span class="lvl intermediate">Intermediate</span><h3>Old La Honda</h3><p>Every rider on the Peninsula knows their OLH time. 3.1 mi · 1,275 ft · 7.8%.</p><span class="go">Route guide →</span></div>
       </a>
       <a class="sig-card" href="routes/big-coast-loop.html">
-        <img src="img/pescadero.jpg" alt="Riders with bikes at Pescadero State Beach on Highway 1" loading="lazy">
+        <img src="img/pescadero.jpg" srcset="img/pescadero-800.jpg 800w, img/pescadero.jpg 1400w" sizes="(max-width:860px) 100vw, 50vw" width="1400" height="1050" decoding="async" alt="Riders with bikes at Pescadero State Beach on Highway 1" loading="lazy">
         <div class="sig-txt"><span class="lvl epic">Epic</span><h3>Big Coast Loop</h3><p>South along Highway 1 to Pescadero, then back over the mountains.</p><span class="go">Route guide →</span></div>
       </a>
       <a class="sig-card" href="routes/stanford-dish-foothill-flats.html">
-        <img src="img/dish.jpg" alt="The Stanford Dish and foothills at dusk" loading="lazy">
+        <img src="img/dish.jpg" srcset="img/dish-800.jpg 800w, img/dish.jpg 1400w" sizes="(max-width:860px) 100vw, 50vw" width="1400" height="999" decoding="async" alt="The Stanford Dish and foothills at dusk" loading="lazy">
         <div class="sig-txt"><span class="lvl easy">Easy</span><h3>Stanford Dish &amp; Foothill</h3><p>A friendly 12–15 mi loop. A good warm-up or first group-ride route.</p><span class="go">Route guide →</span></div>
       </a>
     </div>
@@ -687,6 +711,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
     <div class="filters" id="race-filters">
       <button class="on" data-f="all">All races</button>
       <button data-f="near">Bay Area only</button>
+      <button type="button" class="calbtn sub" data-ics="webcal://peninsulacyclist.com/cal/races.ics" data-ics-label="Apple / Outlook (subscribe)" data-g="[[&quot;Google Calendar (subscribe)&quot;,&quot;https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fpeninsulacyclist.com%2Fcal%2Fraces.ics&quot;],[&quot;Download all races (.ics)&quot;,&quot;cal/races.ics&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Subscribe to the race calendar</button>
     </div>
     <div class="rlist" id="race-list">
       <h3 class="rmonth" data-month="2027-01">January 2027</h3>
@@ -941,7 +966,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <a href="#advertise">Advertise</a>
       <a href="#about">About</a>
     </nav>
-    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
+    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="guides/visiting.html">Visiting? Start here</a> · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
   </div>
 </footer>
 
@@ -1060,14 +1085,26 @@ const MONEY = {
     const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
     const list = document.getElementById('race-list');
     const races = [...list.querySelectorAll('.race')];
-    races.forEach(r => { if (r.dataset.date < today) r.remove(); });
+    const enc = encodeURIComponent;
+    races.forEach(r => {
+      const w = document.createElement('div'); w.className = 'rwrap'; r.before(w); w.append(r);
+      if (r.dataset.date < today) { w.remove(); return; }
+      const name = r.querySelector('strong').textContent, info = r.querySelector('small').textContent.split(' · ');
+      const d = r.dataset.date.replace(/-/g, ''), n = new Date(r.dataset.date + 'T12:00:00Z'); n.setUTCDate(n.getUTCDate() + 1);
+      const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(name) + '&dates=' + d + '/' + n.toISOString().slice(0, 10).replace(/-/g, '') + '&location=' + enc(info[1] || '') + '&details=' + enc((info[0] || 'Race') + ' on the NCNCA calendar: ' + r.href);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rcal'; b.setAttribute('aria-haspopup', 'true');
+      b.setAttribute('aria-label', 'Add ' + name + ' to your calendar'); b.title = 'Add to calendar';
+      b.dataset.ics = 'cal/races/' + new URL(r.href).pathname.split('/').filter(Boolean).pop() + '.ics';
+      b.dataset.g = JSON.stringify([['Google Calendar', g]]);
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>'; w.append(b);
+    });
     const btns = document.querySelectorAll('#race-filters button');
     const show = f => {
       let any = false;
       let k = 0; const lim = list.classList.contains('open') ? 1e9 : 6;
-      list.querySelectorAll('.race').forEach(r => { let on = f === 'all' || r.dataset.near === '1'; if (on) { k++; if (k > lim) on = false; } r.classList.toggle('hidden', !on); any = any || on; });
+      list.querySelectorAll('.race').forEach(r => { let on = f === 'all' || r.dataset.near === '1'; if (on) { k++; if (k > lim) on = false; } r.parentElement.classList.toggle('hidden', !on); any = any || on; });
       document.getElementById('race-more').hidden = k <= 6 || list.classList.contains('open');
-      list.querySelectorAll('.rmonth').forEach(h => h.classList.toggle('hidden', !list.querySelector('.race[data-month="' + h.dataset.month + '"]:not(.hidden)')));
+      list.querySelectorAll('.rmonth').forEach(h => h.classList.toggle('hidden', !list.querySelector('.rwrap:not(.hidden) > .race[data-month="' + h.dataset.month + '"]')));
       document.getElementById('race-empty').hidden = any;
     };
     let cur = 'all';
@@ -1198,6 +1235,31 @@ const MONEY = {
   }
   const ss = document.getElementById('sunset').textContent.replace(/\.$/, '');
   if (ss) document.getElementById('un-sun').textContent = ss.replace('Sunset ', 'Sunset ');
+}
+</script>
+<script>
+{
+  // Calendar menu shared by ride and race buttons
+  const pop = document.createElement('div'); pop.id = 'calpop'; pop.hidden = true; pop.setAttribute('role', 'menu'); document.body.append(pop);
+  let owner = null;
+  const close = () => { pop.hidden = true; if (owner) owner.setAttribute('aria-expanded', 'false'); owner = null; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.calbtn, .rcal');
+    if (!b) { if (!e.target.closest('#calpop')) close(); else if (e.target.closest('a')) setTimeout(close, 0); return; }
+    if (owner === b) { close(); return; }
+    close(); owner = b; b.setAttribute('aria-expanded', 'true');
+    pop.innerHTML = '';
+    const add = (t, h, ext) => { const a = document.createElement('a'); a.href = h; a.textContent = t; a.setAttribute('role', 'menuitem'); if (ext) { a.target = '_blank'; a.rel = 'noopener'; } pop.append(a); };
+    add(b.dataset.icsLabel || 'Apple / Outlook (.ics)', b.dataset.ics);
+    JSON.parse(b.dataset.g || '[]').forEach(([t, h]) => add(t, h, /^https:/.test(h)));
+    pop.hidden = false;
+    const r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    pop.style.top = (scrollY + r.bottom + 6) + 'px';
+    pop.style.left = Math.max(8, Math.min(scrollX + r.left, scrollX + vw - pop.offsetWidth - 8)) + 'px';
+    pop.querySelector('a').focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && owner) { const b = owner; close(); b.focus(); } });
+  addEventListener('resize', close);
 }
 </script>
 </body>

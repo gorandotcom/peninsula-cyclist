@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UC Davis Flatlands
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-uc-davis-flatlands-circuit-3@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:UC Davis Flatlands
+LOCATION:Davis\, CA
+DESCRIPTION:Circuit race on the NCNCA calendar. Details and registration: 
+ https://ncnca.org/event/uc-davis-flatlands-circuit-3/
+URL:https://ncnca.org/event/uc-davis-flatlands-circuit-3/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Peninsula Cyclist//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Los Gatos Roofing Cat’s Hill Classic
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:race-los-gatos-roofing-cats-hill-classic@peninsulacyclist.com
+DTSTAMP:20261224T000718Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Los Gatos Roofing Cat’s Hill Classic
+LOCATION:Los Gatos\, CA
+DESCRIPTION:Criterium on the NCNCA calendar. Details and registration: htt
+ ps://ncnca.org/event/los-gatos-roofing-cats-hill-classic/
+URL:https://ncnca.org/event/los-gatos-roofing-cats-hill-classic/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
