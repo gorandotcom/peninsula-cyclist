@@ -244,6 +244,21 @@ nav a:hover{background:var(--card)}
 #calpop a:hover,#calpop a:focus{background:var(--bg);outline:none}
 @media (max-width:560px){.filters .calbtn.sub{margin:4px 0 0;width:100%;justify-content:center}}
 
+/* Newsletter */
+.news{background:#10223a;color:#fff}
+.news[hidden]{display:none}
+.news-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.news h2{font-size:clamp(34px,4.5vw,52px);margin:0 0 8px}
+.news p{margin:0;color:#cdd6e2;font-size:18px}
+.news-form{display:flex;gap:10px;flex-wrap:wrap}
+.news-form input[type=email]{flex:1 1 220px;min-height:50px;border-radius:999px;border:0;padding:0 20px;font:inherit;font-size:17px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.news-in{grid-template-columns:minmax(0,1fr)}}
+/* Sponsors */
+.presented{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+.presented a{color:var(--ink)}
+.presented img{height:28px;width:auto;border-radius:6px}
+
 /* Ads & sponsorship */
 .adband{padding:clamp(20px,3vw,32px) max(5vw,16px)}
 .ad{max-width:1240px;margin:0 auto;border:2px dashed var(--line);border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;background:var(--card);min-height:110px}
@@ -405,7 +420,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <a href="#community">Community</a>
       <a href="guides/visiting.html">Visiting?</a>
       <a href="#gear">Gear</a>
-      <a href="#advertise">Advertise</a>
+      <a href="partners.html">Advertise</a>
       <a href="#about">About</a>
       <a href="#advertise" data-tip target="_blank" rel="noopener" hidden>☕ Coffee</a>
     </nav>
@@ -574,7 +589,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
     <span class="tag">Sponsored</span>
     <strong>Your shop could be here.</strong>
     <p>Reach Peninsula riders every week, right next to the group ride calendar.</p>
-    <a class="btn p" href="#advertise">Advertise here</a>
+    <a class="btn p" href="partners.html">Partner with us</a>
   </aside>
 </div>
 
@@ -881,7 +896,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
     <span class="tag">Sponsored</span>
     <strong>Sponsor a ride, a climb or a café stop.</strong>
     <p>Put your brand in front of local road cyclists, from Palo Alto to Skyline.</p>
-    <a class="btn p" href="#advertise">Advertise here</a>
+    <a class="btn p" href="partners.html">Partner with us</a>
   </aside>
 </div>
 
@@ -900,7 +915,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <li>Your logo and link on that ride's card</li>
           <li>Mention in the weekly calendar</li>
         </ul>
-        <a class="btn" data-mail="Ride sponsor" href="#advertise">Ask about this</a>
+        <a class="btn" href="partners.html#packages">See details</a>
       </article>
       <article class="pack">
         <h3>Featured listing</h3>
@@ -910,7 +925,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <li>Listed first in your category</li>
           <li>Link to your website or booking page</li>
         </ul>
-        <a class="btn" data-mail="Featured listing" href="#advertise">Ask about this</a>
+        <a class="btn" href="partners.html#packages">See details</a>
       </article>
       <article class="pack">
         <h3>Site banner</h3>
@@ -920,17 +935,32 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
           <li>Great for events, sales, new shops and brands</li>
           <li>Monthly or for a single event</li>
         </ul>
-        <a class="btn" data-mail="Site banner" href="#advertise">Ask about this</a>
+        <a class="btn" href="partners.html#packages">See details</a>
       </article>
     </div>
     <div class="reach">
-      <span>New sponsors get their first month free. All sponsored content is clearly labeled. <a class="mk" href="media-kit.html">See the media kit</a></span>
-      <a class="btn" data-mail="Advertising" href="#advertise">Get in touch</a>
+      <span>New sponsors get their first month free. All sponsored content is clearly labeled. <a class="mk" href="partners.html">See partner options</a> · <a class="mk" href="media-kit.html">Media kit</a></span>
+      <a class="btn" href="partners.html#contact">Become a partner</a>
     </div>
     <div class="tip" id="tip" hidden>
       <p>Ride these routes often? Help keep Peninsula Cyclist free.</p>
       <a class="btn" id="tip-link" data-tip href="#advertise" target="_blank" rel="noopener">Buy us a coffee</a>
     </div>
+  </div>
+</section>
+
+<section class="band news" id="newsletter" hidden>
+  <div class="in news-in">
+    <div>
+      <h2>Rides and races, once a month</h2>
+      <p>New routes, this month's races, closures and local news. One short email. Unsubscribe any time.</p>
+    </div>
+    <form class="news-form" method="post" target="_blank">
+      <label class="sr" for="news-email">Email address</label>
+      <input id="news-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="embed" value="1">
+      <button class="btn p" type="submit">Subscribe</button>
+    </form>
   </div>
 </section>
 
@@ -963,10 +993,10 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <a href="#routes">Routes</a>
       <a href="#races">Races</a>
       <a href="#community">Community</a>
-      <a href="#advertise">Advertise</a>
+      <a href="partners.html">Advertise</a>
       <a href="#about">About</a>
     </nav>
-    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="guides/visiting.html">Visiting? Start here</a> · <a href="privacy.html">Privacy</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
+    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="guides/visiting.html">Visiting? Start here</a> · <a href="partners.html">Partners</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
   </div>
 </footer>
 
@@ -1030,10 +1060,53 @@ const MONEY = {
   adSlots: { rides: "", community: "" },
   tipUrl: "https://buymeacoffee.com/gorannikolic",
   prices: { sponsor: "$75 / month", featured: "$25 / month", banner: "$50 / month" },
-  amazonTag: "peninsulacyc-20"   // your Amazon Associates tag, e.g. "peninsulacyc-20"
+  amazonTag: "peninsulacyc-20",  // your Amazon Associates tag, e.g. "peninsulacyc-20"
+  newsletter: ""                 // Buttondown username; the signup box appears once this is set
+};
+// Paying partners. Leave empty until someone signs; nothing shows while these are empty.
+const SPONSORS = {
+  rides: {
+    // noon: { name: "Your Shop", url: "https://example.com", logo: "img/sponsors/yourshop.png" },
+  },
+  featured: [
+    // "Palo Alto Bicycles",   // exact name as shown in Shops, cafés and clubs
+  ],
+  banners: {
+    // rides: { title: "Spring tune-up special", text: "20% off service in March.", url: "https://example.com", cta: "Book now" },
+    // community: { ... }
+  }
 };
 {
+  const S = SPONSORS, mk = (tag, cls, txt) => { const el = document.createElement(tag); if (cls) el.className = cls; if (txt) el.textContent = txt; return el; };
+  const safe = u => /^(https?:\/\/|img\/)/.test(u || '') ? u : '#';
+  Object.entries(S.rides || {}).forEach(([id, sp]) => {
+    const card = document.getElementById(id); if (!card || !sp.name) return;
+    const host = card.querySelector('.bd.noon > div') || card.querySelector('.bd');
+    const p = mk('p', 'presented');
+    if (sp.logo) { const im = mk('img'); im.src = safe(sp.logo); im.alt = ''; p.append(im); }
+    p.append('Presented by ');
+    const a = mk('a', '', sp.name); a.href = safe(sp.url); a.target = '_blank'; a.rel = 'sponsored noopener'; p.append(a);
+    const btn = host.querySelector('.calbtn'); btn ? btn.before(p) : host.append(p);
+  });
+  (S.featured || []).forEach(name => {
+    const h = [...document.querySelectorAll('.place h4')].find(x => x.textContent.trim() === name); if (!h) return;
+    const card = h.closest('.place'); card.classList.add('featured');
+    const head = card.parentElement.querySelector(':scope > h3'); if (head) head.after(card);
+  });
+  Object.entries(S.banners || {}).forEach(([slot, b]) => {
+    const box = document.querySelector('.ad[data-slot="' + slot + '"]'); if (!box || !b.title) return;
+    box.dataset.sold = '1'; box.innerHTML = '';
+    box.append(mk('span', 'tag', 'Sponsored'), mk('strong', '', b.title));
+    if (b.text) box.append(mk('p', '', b.text));
+    const a = mk('a', 'btn p', b.cta || 'Learn more'); a.href = safe(b.url); a.target = '_blank'; a.rel = 'sponsored noopener'; box.append(a);
+  });
+}
+{
   const M = MONEY;
+  if (M.newsletter) {
+    document.querySelector('.news-form').action = 'https://buttondown.com/api/emails/embed-subscribe/' + encodeURIComponent(M.newsletter);
+    document.getElementById('newsletter').hidden = false;
+  }
   document.querySelectorAll('[data-mail]').forEach(a => {
     a.href = 'mailto:' + encodeURIComponent(M.email).replace('%40','@') + '?subject=' + encodeURIComponent(a.dataset.mail + ' on Peninsula Cyclist');
   });
@@ -1057,7 +1130,7 @@ const MONEY = {
     document.head.appendChild(js);
     document.querySelectorAll('.ad[data-slot]').forEach(box => {
       const id = M.adSlots[box.dataset.slot];
-      if (!id) return;
+      if (!id || box.dataset.sold) return;
       box.className = 'ad live';
       box.innerHTML = '<span class="tag">Advertisement</span>';
       const ins = document.createElement('ins');
