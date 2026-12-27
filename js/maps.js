@@ -17,6 +17,13 @@ window.addEventListener('DOMContentLoaded', () => {
         L.circleMarker(l.line[l.line.length - 1], { radius: 7, color: '#fff', weight: 2, fillColor: '#c92a2a', fillOpacity: 1 }).addTo(map).bindTooltip('Finish');
       }
     });
+    const pins = el.dataset.pins ? JSON.parse(el.dataset.pins) : [];
+    const cafeIcon = L.divIcon({ className: 'cafe-pin', html: '☕', iconSize: [28, 28], iconAnchor: [14, 14] });
+    pins.forEach(p => {
+      L.marker(p.ll, { icon: cafeIcon, title: p.name, alt: p.name }).addTo(map)
+        .bindPopup('<b>' + p.name + '</b><br><a href="../guides/cyclist-cafes.html">Café guide</a>');
+      all.push(p.ll);
+    });
     map.fitBounds(L.latLngBounds(all), { padding: [20, 20] });
     document.querySelectorAll('tr[data-route]').forEach(tr => {
       tr.addEventListener('click', ev => {

@@ -21,6 +21,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10223a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/hills84.jpg" imagesrcset="img/hills84-1000.jpg 1000w, img/hills84-1600.jpg 1600w, img/hills84.jpg 2000w" imagesizes="100vw" fetchpriority="high">
@@ -228,6 +230,9 @@ nav a:hover{background:var(--card)}
 .rtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .rtag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
 .rtag.near{background:var(--poppy);color:#1a0a02}
+.rtag.feat{background:#10223a;color:#fff}
+.rwrap.rfeat .race{outline:3px solid var(--poppy)}
+.chip-sp{font-size:12px;opacity:.85}
 .rnote{color:var(--muted);font-size:14px;margin-top:22px}
 .rnote a{color:inherit}
 
@@ -258,6 +263,10 @@ nav a:hover{background:var(--card)}
 .presented{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
 .presented a{color:var(--ink)}
 .presented img{height:28px;width:auto;border-radius:6px}
+
+.sub-link{margin:-4px 0 10px;font-weight:600;font-size:15px}
+.cols.one .sub-link{grid-column:1/-1}
+.sub-link a{color:inherit}
 
 /* Ads & sponsorship */
 .adband{padding:clamp(20px,3vw,32px) max(5vw,16px)}
@@ -401,6 +410,15 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
 .more-races{margin-top:18px;color:var(--ink)}
 .rlist.open+.more-races{display:none}
 @media (prefers-reduced-motion:reduce){.hero-img{animation:none;transform:none}.sig-card img,.sig-art{transition:none}}
+.finder{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.finder-h{font-family:"Barlow Condensed",sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.finder label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--muted)}
+.finder select{font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px}
+.finder-out{margin:0;font-size:15px;color:var(--muted);flex:1 1 220px}
+.finder-out button{font-family:inherit;font-size:inherit;color:var(--poppy-ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.chip.off{opacity:.22}
+.ride.f-hide{display:none}
+@media (max-width:560px){.finder{padding:12px}.finder label{flex:1 1 100%;justify-content:space-between}.finder select{flex:0 0 62%}}
 </style>
 <script data-goatcounter="https://peninsulacyclist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -479,8 +497,16 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
   <div class="in">
     <div class="head">
       <h2>Ride with locals</h2>
-      <p>Long-running local drop rides and social spins, led by neighborhood clubs and shops from Sunnyvale to San Francisco. New to group rides? Start with our <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>. Visiting from out of town? <a href="guides/visiting.html">Start here</a>.</p>
+      <p>Long-running local drop rides and social spins, led by neighborhood clubs and shops from Sunnyvale to San Francisco. New to group rides? Start with our <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>. Visiting from out of town? <a href="guides/visiting.html">Start here</a>. Know a ride we're missing? <a href="suggest.html">Tell us</a>.</p>
     </div>
+
+    <form class="finder" id="finder" aria-label="Find a ride" onsubmit="return false">
+      <b class="finder-h">Find a ride</b>
+      <label>Day <select id="f-day"><option value="">Any day</option><option value="today">Today</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select></label>
+      <label>Time <select id="f-time"><option value="">Any time</option><option value="am">Morning</option><option value="mid">Midday</option><option value="pm">Evening</option></select></label>
+      <label>Pace <select id="f-pace"><option value="">Any pace</option><option value="Moderate–hard">Moderate–hard</option><option value="Hard">Hard</option><option value="Climbing">Climbing</option></select></label>
+      <p class="finder-out" id="finder-out" aria-live="polite"></p>
+    </form>
 
     <div class="week" aria-label="Weekly group ride calendar">
       <div class="day"><b>Mon</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
@@ -629,7 +655,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
   <div class="in">
     <div class="head">
       <h2>All climbs and loops</h2>
-      <p>From easy bay-flat spins to the region's defining hill-country epics.</p>
+      <p>From easy bay-flat spins to the region's defining hill-country epics. Compare the <a href="guides/classic-climbs.html">classic climbs</a>, or go car-free on <a href="guides/bicycle-sunday.html">Bicycle Sunday</a>.</p>
     </div>
     <div class="filters" id="route-filters">
       <button class="on" data-f="all">All 8</button>
@@ -832,6 +858,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       </div>
       <div data-cat="cafes">
         <h3>Cafés</h3>
+        <p class="sub-link"><a href="guides/cyclist-cafes.html">Cyclist café guide →</a></p>
         <div class="place"><h4>Alice's Restaurant</h4><div class="loc">Skyline Blvd &amp; Hwy 84, Woodside</div><p>The iconic regroup stop atop Skyline, practically a rite of passage after Old La Honda.</p><div class="plinks"><a href="https://alicesrestaurant.com/" target="_blank" rel="noopener">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alice%27s+Restaurant%2C+Skyline+Blvd%2C+Woodside%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
         <div class="place"><h4>Peet's Coffee</h4><div class="loc">Downtown Los Altos</div><p>Classic pre-ride meeting spot and post-ride coffee stop for several local group rides.</p><div class="plinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=Peet%27s+Coffee%2C+Los+Altos%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
         <div class="place"><h4>Woodside Bakery &amp; Café</h4><div class="loc">Woodside</div><p>European-style bakery and café in Woodside town center, a popular pastry-and-coffee stop for riders heading to Kings Mountain and Old La Honda.</p><div class="plinks"><a href="https://woodsidebakery.com/" target="_blank" rel="noopener">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Woodside+Bakery+%26+Cafe%2C+Woodside%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
@@ -996,10 +1023,11 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <a href="partners.html">Advertise</a>
       <a href="#about">About</a>
     </nav>
-    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="guides/visiting.html">Visiting? Start here</a> · <a href="partners.html">Partners</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
+    <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="guides/visiting.html">Visiting? Start here</a> · <a href="guides/classic-climbs.html">Classic climbs</a> · <a href="guides/cyclist-cafes.html">Cyclist cafés</a> · <a href="guides/bicycle-sunday.html">Bicycle Sunday</a> · <a href="partners.html">Partners</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="suggest.html">Suggest a ride or fix</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
   </div>
 </footer>
 
+<script src="js/sponsors.js"></script>
 <script>
 /* ===== Noon Ride: this week's Tuesday & Thursday routes =====
    Update each week from the club's Strava / Facebook announcement.
@@ -1063,21 +1091,8 @@ const MONEY = {
   amazonTag: "peninsulacyc-20",  // your Amazon Associates tag, e.g. "peninsulacyc-20"
   newsletter: ""                 // Buttondown username; the signup box appears once this is set
 };
-// Paying partners. Leave empty until someone signs; nothing shows while these are empty.
-const SPONSORS = {
-  rides: {
-    // noon: { name: "Your Shop", url: "https://example.com", logo: "img/sponsors/yourshop.png" },
-  },
-  featured: [
-    // "Palo Alto Bicycles",   // exact name as shown in Shops, cafés and clubs
-  ],
-  banners: {
-    // rides: { title: "Spring tune-up special", text: "20% off service in March.", url: "https://example.com", cta: "Book now" },
-    // community: { ... }
-  }
-};
 {
-  const S = SPONSORS, mk = (tag, cls, txt) => { const el = document.createElement(tag); if (cls) el.className = cls; if (txt) el.textContent = txt; return el; };
+  const S = (typeof SPONSORS !== 'undefined') ? SPONSORS : {}, mk = (tag, cls, txt) => { const el = document.createElement(tag); if (cls) el.className = cls; if (txt) el.textContent = txt; return el; };
   const safe = u => /^(https?:\/\/|img\/)/.test(u || '') ? u : '#';
   Object.entries(S.rides || {}).forEach(([id, sp]) => {
     const card = document.getElementById(id); if (!card || !sp.name) return;
@@ -1087,11 +1102,12 @@ const SPONSORS = {
     p.append('Presented by ');
     const a = mk('a', '', sp.name); a.href = safe(sp.url); a.target = '_blank'; a.rel = 'sponsored noopener'; p.append(a);
     const btn = host.querySelector('.calbtn'); btn ? btn.before(p) : host.append(p);
+    document.querySelectorAll('.chip[href="#' + id + '"] span').forEach(sp2 => sp2.append(mk('small', 'chip-sp', ' · by ' + sp.name)));
   });
   (S.featured || []).forEach(name => {
     const h = [...document.querySelectorAll('.place h4')].find(x => x.textContent.trim() === name); if (!h) return;
     const card = h.closest('.place'); card.classList.add('featured');
-    const head = card.parentElement.querySelector(':scope > h3'); if (head) head.after(card);
+    const head = card.parentElement.querySelector(':scope > .sub-link') || card.parentElement.querySelector(':scope > h3'); if (head) head.after(card);
   });
   Object.entries(S.banners || {}).forEach(([slot, b]) => {
     const box = document.querySelector('.ad[data-slot="' + slot + '"]'); if (!box || !b.title) return;
@@ -1177,12 +1193,18 @@ const SPONSORS = {
       let k = 0; const lim = list.classList.contains('open') ? 1e9 : 6;
       list.querySelectorAll('.race').forEach(r => { let on = f === 'all' || r.dataset.near === '1'; if (on) { k++; if (k > lim) on = false; } r.parentElement.classList.toggle('hidden', !on); any = any || on; });
       document.getElementById('race-more').hidden = k <= 6 || list.classList.contains('open');
-      list.querySelectorAll('.rmonth').forEach(h => h.classList.toggle('hidden', !list.querySelector('.rwrap:not(.hidden) > .race[data-month="' + h.dataset.month + '"]')));
+      list.querySelectorAll('.rmonth[data-month]').forEach(h => h.classList.toggle('hidden', !list.querySelector('.rwrap:not(.hidden) > .race[data-month="' + h.dataset.month + '"]')));
       document.getElementById('race-empty').hidden = any;
     };
     let cur = 'all';
     btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.classList.toggle('on', x === b)); cur = b.dataset.f; show(cur); }));
     document.getElementById('race-more').addEventListener('click', () => { list.classList.add('open'); show(cur); });
+    const feat = ((typeof SPONSORS !== 'undefined' && SPONSORS.races) || []).map(f => races.find(r => r.isConnected && r.href.includes('/event/' + f.slug + '/'))).filter(Boolean);
+    if (feat.length) {
+      const h = document.createElement('h3'); h.className = 'rmonth rfeat-h'; h.textContent = 'Featured races'; list.prepend(h);
+      let after = h;
+      feat.forEach(r => { const w = r.parentElement; w.classList.add('rfeat'); const t = document.createElement('span'); t.className = 'rtag feat'; t.textContent = 'Featured'; r.querySelector('.rtags').prepend(t); after.after(w); after = w; });
+    }
     show('all');
   }
 
@@ -1334,6 +1356,40 @@ const SPONSORS = {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && owner) { const b = owner; close(); b.focus(); } });
   addEventListener('resize', close);
 }
+</script>
+<script>
+/* ===== Ride finder: filters the weekly calendar and ride cards by day, time and pace ===== */
+(() => {
+  const f = document.getElementById('finder'); if (!f) return;
+  const day = f.querySelector('#f-day'), time = f.querySelector('#f-time'), pace = f.querySelector('#f-pace'), out = f.querySelector('#finder-out');
+  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const todayName = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short' });
+  const bucket = t => { const m = /(\d+):(\d+)\s*(AM|PM)/.exec(t); if (!m) return ''; let h = +m[1] % 12 + (m[3] === 'PM' ? 12 : 0); return h < 10 ? 'am' : h < 15 ? 'mid' : 'pm'; };
+  const chips = [...document.querySelectorAll('.week .chip')].map(c => {
+    const card = document.getElementById((c.getAttribute('href') || '').slice(1));
+    const em = card && card.querySelector('.top em');
+    return { c, card, day: c.parentElement.querySelector('b').textContent.trim(), time: bucket(c.querySelector('span') ? c.querySelector('span').textContent : ''), pace: em ? em.textContent.trim() : '' };
+  });
+  const cards = [...new Set(chips.map(x => x.card).filter(Boolean))];
+  function run() {
+    const d = day.value === 'today' ? todayName : day.value, t = time.value, pc = pace.value;
+    const on = !!(d || t || pc);
+    const hit = new Set();
+    chips.forEach(x => {
+      const ok = (!d || x.day === d) && (!t || x.time === t) && (!pc || x.pace === pc);
+      x.c.classList.toggle('off', on && !ok);
+      if (ok) hit.add(x.card);
+    });
+    cards.forEach(cd => cd.classList.toggle('f-hide', on && !hit.has(cd)));
+    if (!on) { out.textContent = ''; return; }
+    const n = hit.size;
+    out.textContent = n ? n + (n === 1 ? ' ride matches' : ' rides match') + (t === 'pm' ? '. Evening rides run in daylight saving months (March to early November).' : '.') + ' ' : 'No group ride matches. Try another day, or pick a route and ride your own. ';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Show all';
+    b.onclick = () => { day.value = time.value = pace.value = ''; run(); };
+    out.append(b);
+  }
+  [day, time, pace].forEach(el => el.addEventListener('change', run));
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suggest a ride or a fix · Peninsula Cyclist</title>
+<meta name="description" content="Know a group ride we're missing, or spotted a time or route that has changed? Tell Peninsula Cyclist.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://peninsulacyclist.com/suggest.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<script data-goatcounter="https://peninsulacyclist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1320);--ink:light-dark(#10223a,#eef2f7);--muted:light-dark(#4a5a6e,#a7b3c4);--poppy:#ff6b2c;--poppy-ink:light-dark(#c2410c,#ff8a55);--blue:light-dark(#1d6fb3,#13406b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--blue);color:#fff;padding:18px max(5vw,16px)}
+header a{color:#fff;text-decoration:none;font:800 26px "Barlow Condensed",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px max(5vw,16px) 72px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05}
+h1{font-size:clamp(40px,6vw,56px);margin:0 0 6px}
+h2{font-size:28px;margin:36px 0 8px}
+.date{color:var(--muted);margin:0 0 24px}
+a{color:var(--poppy-ink)}
+form{display:grid;gap:16px;margin-top:24px}
+label{display:grid;gap:6px;font-weight:600}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font-family:inherit;font-size:17px;line-height:1.4;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#cfd8e3,#2b3853);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:140px;resize:vertical}
+button{justify-self:start;font-family:inherit;font-size:17px;font-weight:700;line-height:1;background:var(--poppy);color:#10223a;border:0;border-radius:999px;padding:14px 24px;cursor:pointer}
+.note{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header><a href="./">← Peninsula Cyclist</a></header>
+<main>
+  <h1>Suggest a ride or a fix</h1>
+  <p>Peninsula Cyclist is kept up to date by riders. If you know a group ride we're missing, or a start time, meeting spot or route has changed, tell us here.</p>
+
+  <form id="sform" novalidate>
+    <label>What is it about?
+      <select name="kind">
+        <option>A correction</option>
+        <option>A new group ride</option>
+        <option>A café or bike shop</option>
+        <option>A route idea</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label>Which page? <small>Optional</small>
+      <input name="page" id="s-page" placeholder="e.g. The Noon Ride">
+    </label>
+    <label>Details
+      <textarea name="details" required placeholder="What's changed or missing? For a new ride: day, time, meeting spot, pace and a link if there is one."></textarea>
+    </label>
+    <label>Your name <small>Optional</small>
+      <input name="name" autocomplete="name">
+    </label>
+    <button type="submit">Write the email</button>
+    <p class="note">This opens your email app with your message filled in, so nothing is sent until you press send. We read everything and check changes before they go on the site.</p>
+  </form>
+</main>
+<script>
+(() => {
+  const to = ['goran650', 'gmail.com'].join('@');
+  const f = document.getElementById('sform');
+  const from = new URLSearchParams(location.search).get('from');
+  if (from && /^[\w\/.\-#]{1,80}$/.test(from)) document.getElementById('s-page').value = 'peninsulacyclist.com/' + from.replace(/^\//, '');
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const d = new FormData(f);
+    if (!String(d.get('details')).trim()) { f.details.focus(); return; }
+    const body = 'Page: ' + (d.get('page') || '-') + '\n\n' + d.get('details') + '\n\n' + (d.get('name') ? '- ' + d.get('name') : '');
+    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Peninsula Cyclist: ' + d.get('kind')) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

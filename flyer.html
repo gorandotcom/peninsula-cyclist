@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Partner flyer · Peninsula Cyclist</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap">
+<style>
+@page{size:letter;margin:0}
+*{box-sizing:border-box}
+html{background:#d9dee5}
+body{margin:0;font:15px/1.45 Barlow,"Helvetica Neue",Arial,sans-serif;color:#10223a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:8.5in;height:11in;margin:24px auto;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1;margin:0}
+.top{position:relative;color:#fff;background:#10223a url(img/hills84-1000.jpg) center 60%/cover;padding:.55in .6in .5in}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,36,.9),rgba(10,20,36,.55))}
+.top>*{position:relative}
+.brand{display:flex;align-items:center;gap:10px;font:800 24px "Barlow Condensed",sans-serif;margin-bottom:.3in}
+.brand svg{width:34px;height:34px}
+.top h1{font-size:54px;font-weight:800;max-width:6.2in}
+.top p{font-size:17px;max-width:5.6in;margin:.15in 0 0}
+.mid{padding:.4in .6in .2in;flex:1}
+.mid h2{font-size:30px;margin-bottom:.15in}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:.16in}
+.pack{border:2px solid #dfe5ec;border-radius:14px;padding:.16in .2in}
+.pack.pop{border-color:#ff6b2c}
+.pack h3{font-size:23px}
+.price{font:800 28px "Barlow Condensed",sans-serif;color:#c2410c;margin:2px 0 4px}
+.price small{font-size:15px;color:#4a5a6e}
+.pack p{margin:0;color:#4a5a6e;font-size:14px}
+.free{margin:.2in 0 0;font-weight:600;font-size:17px}
+.free b{background:#10223a;color:#fff;border-radius:999px;padding:3px 12px;margin-right:8px}
+.bottom{display:flex;align-items:center;gap:.35in;background:#f4c24f;padding:.35in .6in}
+.bottom img{width:1.55in;height:1.55in;background:#fff;padding:6px;border-radius:10px}
+.bottom h2{font-size:32px}
+.bottom p{margin:.08in 0 0;font-size:16px}
+.bottom .url{font:700 20px "Barlow Condensed",sans-serif;margin-top:.1in}
+.printbar{max-width:8.5in;margin:24px auto 0;display:flex;justify-content:space-between;align-items:center;font-family:Barlow,sans-serif}
+.printbar button{font:600 16px Barlow,sans-serif;background:#ff6b2c;border:0;border-radius:999px;padding:10px 22px;cursor:pointer}
+@media print{html{background:#fff}.sheet{margin:0;box-shadow:none}.printbar{display:none}}
+</style>
+</head>
+<body>
+<div class="printbar"><span>Printable partner flyer (US Letter). Use your browser's Print, with margins set to None.</span><button onclick="print()">Print</button></div>
+<div class="sheet">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#ff6b2c"/><path d="M4 26 L13 14 L19 21 L24 15 L32 26 Z" fill="#10223a"/><circle cx="25" cy="10" r="3" fill="#fff4d6"/></svg>Peninsula Cyclist</div>
+    <h1>Put your business on every Peninsula ride.</h1>
+    <p>Peninsula Cyclist is where local road riders check the group ride calendar, plan their climbs and pick a coffee stop. Reach them right when they're deciding where to go.</p>
+  </div>
+  <div class="mid">
+    <h2>Partner packages</h2>
+    <div class="packs">
+      <div class="pack"><h3>Featured listing</h3><div class="price">$25 <small>/ month</small></div><p>Featured badge, highlighted card and top spot in your category of Shops, cafés and clubs.</p></div>
+      <div class="pack"><h3>Site banner</h3><div class="price">$50 <small>/ month</small></div><p>Your headline, message and link in the sponsored spaces on the home page. Monthly or per event.</p></div>
+      <div class="pack pop"><h3>Ride sponsor</h3><div class="price">$75 <small>/ month</small></div><p>"Presented by" credit, logo and link on one weekly group ride, its guide page and the ride calendar.</p></div>
+      <div class="pack"><h3>Featured race</h3><div class="price">$25 <small>/ event</small></div><p>Your race pinned at the top of the 2027 race list with a Featured badge and a link to registration.</p></div>
+    </div>
+    <p class="free"><b>Founding partners</b>New sponsors get their first month free.</p>
+  </div>
+  <div class="bottom">
+    <img src="img/qr-partners.png" alt="QR code linking to peninsulacyclist.com/partners.html">
+    <div>
+      <h2>See it, then sign up</h2>
+      <p>Scan to see exactly where your business would appear, and send us a message in a minute.</p>
+      <div class="url">peninsulacyclist.com/partners</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
