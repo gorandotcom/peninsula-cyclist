@@ -36,42 +36,9 @@
      "label": "Morning Ride",
      "start": "06:10"
     }
-   ]
-  },
-  {
-   "id": "valley",
-   "name": "The Valley Ride",
-   "color": "valley",
-   "schedule": "Wed · 6:00 PM (DST)",
-   "pace": "Hard",
-   "evening_dst": true,
-   "where": "Peet's Coffee, Los Altos",
-   "city": "Los Altos",
-   "state": "CA",
-   "description_html": "A hammer-fest through Woodside and Portola Valley with sprints at the town line, a climb up to Huddart Park, and finishing efforts on Sand Hill and Page Mill.",
-   "page": "/#valley",
-   "calendar_name": "The Valley Ride",
-   "calendar": [
-    {
-     "label": "The Valley Ride",
-     "days": [
-      "WE"
-     ],
-     "start": "18:00",
-     "minutes": 120,
-     "location": "Peet's Coffee, Los Altos, CA",
-     "first": "2027-03-17",
-     "until": "2027-11-03"
-    }
    ],
-   "chips": [
-    {
-     "day": "Wed",
-     "label": "Valley Ride",
-     "start": "18:00",
-     "dst": true
-    }
-   ]
+   "last_confirmed": "2026-12-28",
+   "confirm_source": "Listed with these times and starts on Alto Velo's group rides page (altovelo.org/other-group-rides), checked Dec 28, 2026; TMR Strava club active in 2026"
   },
   {
    "id": "spectrum",
@@ -106,7 +73,9 @@
    "guide": {
     "href": "rides/spectrum-ride.html",
     "text": "Spectrum Ride guide, route and GPX →"
-   }
+   },
+   "last_confirmed": "2026-12-28",
+   "confirm_source": "Listed with this time and start on Alto Velo's group rides page (altovelo.org/other-group-rides), checked Dec 28, 2026"
   },
   {
    "id": "noon",
@@ -205,7 +174,9 @@
     "href": "rides/egan-ride.html",
     "text": "Egan Ride guide →"
    },
-   "offseason_schedule": "Monthly Sunday · 9:00 AM"
+   "offseason_schedule": "Monthly Sunday · 9:00 AM",
+   "last_confirmed": "2026-12-28",
+   "confirm_source": "Alto Velo Egan page: weekly 2026 season posts through Sept 2026; monthly Sunday Climbing Ride announced Oct 22, 2026"
   },
   {
    "id": "penvelo",
@@ -216,7 +187,7 @@
    "where": "North end of Cañada Rd at Hwy 92, Belmont",
    "city": "Belmont",
    "state": "CA",
-   "description_html": "<b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Guests are welcome with a signed waiver.",
+   "description_html": "<b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Open to all comers; Pen Velo lists these rides but doesn’t run them.",
    "page": "/rides/pen-velo.html",
    "calendar_name": "Pen Velo rides",
    "calendar": [
@@ -278,7 +249,9 @@
    "guide": {
     "href": "rides/pen-velo.html",
     "text": "Pen Velo rides guide →"
-   }
+   },
+   "last_confirmed": "2026-12-28",
+   "confirm_source": "Pen Velo's own group rides page (penvelo.org/group-rides), checked Dec 28, 2026"
   },
   {
    "id": "roasters",
@@ -310,7 +283,9 @@
      "start": "09:00",
      "note": "Marin"
     }
-   ]
+   ],
+   "last_confirmed": "2026-12-28",
+   "confirm_source": "Listed with these times and starts on Alto Velo's group rides page (altovelo.org/other-group-rides), checked Dec 28, 2026"
   }
  ]
 }
