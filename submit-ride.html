@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add your group ride · Peninsula Cyclist</title>
+<meta name="description" content="Run a group ride on the SF Peninsula or in the South Bay? Send us the details and we'll add it to the Peninsula Cyclist ride calendar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://peninsulacyclist.com/submit-ride.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<script data-goatcounter="https://peninsulacyclist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1320);--ink:light-dark(#10223a,#eef2f7);--muted:light-dark(#4a5a6e,#a7b3c4);--poppy:#ff6b2c;--poppy-ink:light-dark(#c2410c,#ff8a55);--blue:light-dark(#1d6fb3,#13406b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--blue);color:#fff;padding:18px max(5vw,16px)}
+header a{color:#fff;text-decoration:none;font:800 26px "Barlow Condensed",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px max(5vw,16px) 72px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05}
+h1{font-size:clamp(40px,6vw,56px);margin:0 0 6px}
+h2{font-size:28px;margin:36px 0 8px}
+.date{color:var(--muted);margin:0 0 24px}
+a{color:var(--poppy-ink)}
+form{display:grid;gap:16px;margin-top:24px}
+label{display:grid;gap:6px;font-weight:600}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font-family:inherit;font-size:17px;line-height:1.4;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#cfd8e3,#2b3853);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:140px;resize:vertical}
+button{justify-self:start;font-family:inherit;font-size:17px;font-weight:700;line-height:1;background:var(--poppy);color:#10223a;border:0;border-radius:999px;padding:14px 24px;cursor:pointer}
+.note{color:var(--muted);font-size:15px}
+
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+legend{font-weight:600;padding:0;margin-bottom:6px}
+legend small{font-weight:400;color:var(--muted)}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.days label,.radio label,.check{display:flex;align-items:center;gap:8px;font-weight:400}
+.days label{border:1.5px solid light-dark(#cfd8e3,#2b3853);border-radius:999px;padding:6px 14px}
+.days input,.radio input,.check input{width:auto;margin:0;accent-color:var(--poppy)}
+.radio{display:grid;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.err{color:var(--poppy-ink);font-weight:600;margin:0}
+.done{background:light-dark(#f3f6fa,#141d2e);border-radius:14px;padding:16px 20px}
+.done h2{margin-top:0}
+</style>
+</head>
+<body>
+<header><a href="./">← Peninsula Cyclist</a></header>
+<main>
+  <h1>Add your group ride</h1>
+  <p>Run a group ride on the Peninsula or in the South Bay, or ride one every week? Fill this in and we'll add it to the <a href="./#rides">ride calendar</a>. We check every ride before it goes on the site, usually within a week.</p>
+  <p class="note">Spotted a wrong time or a ride that has stopped? Use the <a href="suggest.html">suggest a fix</a> form instead.</p>
+
+  <form id="rform" novalidate>
+    <label>Ride name
+      <input name="name" required maxlength="60" placeholder="e.g. Saturday Shop Ride">
+    </label>
+    <label>Who runs it?
+      <input name="organizer" required maxlength="80" placeholder="Club, shop or team, or &quot;informal group&quot;">
+    </label>
+    <label>Website, club page or Strava club <small>Optional</small>
+      <input name="link" type="url" maxlength="200" placeholder="https://">
+    </label>
+    <fieldset>
+      <legend>Which days?</legend>
+      <div class="days">
+        <label><input type="checkbox" name="days" value="MO">Mon</label>
+        <label><input type="checkbox" name="days" value="TU">Tue</label>
+        <label><input type="checkbox" name="days" value="WE">Wed</label>
+        <label><input type="checkbox" name="days" value="TH">Thu</label>
+        <label><input type="checkbox" name="days" value="FR">Fri</label>
+        <label><input type="checkbox" name="days" value="SA">Sat</label>
+        <label><input type="checkbox" name="days" value="SU">Sun</label>
+      </div>
+    </fieldset>
+    <div class="two">
+      <label>Start time
+        <input name="start" type="time" required>
+      </label>
+      <label>Pace
+        <select name="pace" required>
+          <option value="">Choose…</option>
+          <option>Easy / social</option>
+          <option>Moderate</option>
+          <option>Moderate–hard</option>
+          <option>Hard</option>
+          <option>Climbing</option>
+        </select>
+      </label>
+    </div>
+    <fieldset>
+      <legend>When does it run?</legend>
+      <div class="radio">
+        <label><input type="radio" name="season" value="year" checked>All year</label>
+        <label><input type="radio" name="season" value="dst">Daylight saving months only (March to early November)</label>
+        <label><input type="radio" name="season" value="other">Something else (explain in the description)</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Does the group wait for riders who get dropped?</legend>
+      <div class="radio">
+        <label><input type="radio" name="drop" value="nodrop">No-drop: nobody gets left behind</label>
+        <label><input type="radio" name="drop" value="regroup">Regroups at the top of climbs or at set points</label>
+        <label><input type="radio" name="drop" value="drop">Drop ride: keep up or find your own way home</label>
+      </div>
+    </fieldset>
+    <label>Meeting spot
+      <input name="where" required maxlength="120" placeholder="e.g. Peet's Coffee, 367 State St">
+    </label>
+    <div class="two">
+      <label>City
+        <input name="city" required maxlength="40" placeholder="e.g. Los Altos">
+      </label>
+      <label>Typical distance <small>Optional, miles</small>
+        <input name="miles" type="number" min="1" max="200" inputmode="numeric">
+      </label>
+    </div>
+    <label>Describe the ride
+      <textarea name="desc" required maxlength="400" placeholder="The route, what to expect, any sprints or climbs, where you stop for coffee. Up to 400 characters."></textarea>
+    </label>
+    <div class="two">
+      <label>Your name
+        <input name="by" required maxlength="60" autocomplete="name">
+      </label>
+      <label>You…
+        <select name="role">
+          <option value="organizer">organize or lead it</option>
+          <option value="rider">ride it regularly</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" name="ok" required>The ride is open to anyone, and the organizers are happy for it to be listed.</label>
+    <p class="err" id="r-err" hidden></p>
+    <button type="submit">Write the email</button>
+    <p class="note">This opens your email app with the ride details filled in, so nothing is sent until you press send. Your name stays with us; only the ride details go on the site. Please keep the code block at the end of the email: it lets us add your ride quickly.</p>
+  </form>
+  <div class="done" id="r-done" hidden>
+    <h2>Almost there</h2>
+    <p>Your email app should have opened with the ride details. Press send and we'll take it from there. If nothing opened, <button type="button" id="r-copy" style="padding:6px 14px;font-size:15px">copy the details</button> and email them to us from the <a href="suggest.html">suggest page</a>.</p>
+  </div>
+</main>
+<script>
+(() => {
+  const to = ['goran650', 'gmail.com'].join('@');
+  const f = document.getElementById('rform'), err = document.getElementById('r-err');
+  const DAYN = { MO: 'Mon', TU: 'Tue', WE: 'Wed', TH: 'Thu', FR: 'Fri', SA: 'Sat', SU: 'Sun' };
+  const SEASON = { year: 'All year', dst: 'Daylight saving months only', other: 'Other (see description)' };
+  const DROP = { nodrop: 'No-drop', regroup: 'Regroups', drop: 'Drop ride', '': 'Not given' };
+  let last = '';
+  const b64 = s => { const u = new TextEncoder().encode(s); let b = ''; u.forEach(c => b += String.fromCharCode(c)); return btoa(b); };
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const d = new FormData(f), v = k => String(d.get(k) || '').trim();
+    const days = d.getAll('days');
+    const miss = [];
+    if (!v('name')) miss.push('ride name'); if (!v('organizer')) miss.push('who runs it');
+    if (!days.length) miss.push('days'); if (!v('start')) miss.push('start time'); if (!v('pace')) miss.push('pace');
+    if (!v('where')) miss.push('meeting spot'); if (!v('city')) miss.push('city'); if (!v('desc')) miss.push('description');
+    if (!v('by')) miss.push('your name'); if (!d.get('ok')) miss.push('the checkbox at the end');
+    if (v('link') && !/^https?:\/\/\S+$/.test(v('link'))) miss.push('a link starting with https://');
+    if (miss.length) { err.textContent = 'Please add: ' + miss.join(', ') + '.'; err.hidden = false; return; }
+    err.hidden = true;
+    const ride = { v: 1, name: v('name'), organizer: v('organizer'), link: v('link'), days, start: v('start'), pace: v('pace'),
+      season: v('season'), drop: v('drop'), where: v('where'), city: v('city'), miles: v('miles') ? +v('miles') : null,
+      desc: v('desc'), by: v('by'), role: v('role') };
+    const code = b64(JSON.stringify(ride)).match(/.{1,60}/g).join('\n');
+    last = [
+      'New group ride for Peninsula Cyclist', '',
+      'Ride: ' + ride.name, 'Run by: ' + ride.organizer, 'Link: ' + (ride.link || '-'),
+      'Days: ' + days.map(x => DAYN[x]).join(', '), 'Start: ' + ride.start, 'Pace: ' + ride.pace,
+      'Season: ' + SEASON[ride.season], 'Drop policy: ' + DROP[ride.drop],
+      'Meeting spot: ' + ride.where + ', ' + ride.city, 'Distance: ' + (ride.miles ? ride.miles + ' mi' : '-'), '',
+      ride.desc, '', 'From: ' + ride.by + ' (' + (ride.role === 'organizer' ? 'organizer' : 'regular rider') + ')', '',
+      'Please keep this block, it lets us add the ride quickly:', 'PC-RIDE-BEGIN', code, 'PC-RIDE-END'
+    ].join('\n');
+    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Ride submission: ' + ride.name) + '&body=' + encodeURIComponent(last);
+    document.getElementById('r-done').hidden = false;
+  });
+  document.getElementById('r-copy').addEventListener('click', e => {
+    navigator.clipboard.writeText(last).then(() => { e.target.textContent = 'Copied'; });
+  });
+})();
+</script>
+</body>
+</html>
