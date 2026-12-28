@@ -420,6 +420,46 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
 .chip.off{opacity:.22}
 .ride.f-hide{display:none}
 @media (max-width:560px){.finder{padding:12px}.finder label{flex:1 1 100%;justify-content:space-between}.finder select{flex:0 0 62%}}
+
+/* ---- declutter ---- */
+.navdd{position:relative}
+.navdd summary{list-style:none;cursor:pointer;font-weight:600;padding:10px 14px;border-radius:999px}
+.navdd summary::-webkit-details-marker{display:none}
+.navdd summary::after{content:" ▾";font-size:.8em}
+.navdd summary:hover{background:var(--card)}
+.navdd .dd{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:230px;box-shadow:0 12px 30px rgba(16,34,58,.14);display:flex;flex-direction:column;z-index:30}
+.navdd .dd a{border-radius:10px;padding:9px 12px}
+@media (max-width:860px){.navdd .dd{position:static;box-shadow:none;border:0;padding:0 0 0 12px;min-width:0}.navdd summary{padding:14px 2px;border-radius:0;border-bottom:1px solid var(--line)}}
+.tc-next{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.tc-next a{display:flex;flex-direction:column;gap:1px;text-decoration:none;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;min-width:0}
+.tc-next a:hover{background:rgba(255,255,255,.14)}
+.tc-next span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ffb38a;font-weight:600}
+.tc-next strong{font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-next em{font-style:normal;font-size:12px;color:rgba(255,255,255,.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ride .bd > p:not(.where):not(.noon-tip){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ride h3{font-size:28px}
+body.offseason .dst{display:none}
+.dst-note{color:var(--muted);font-size:15px;margin:-6px 0 18px}
+#routes .head{margin-bottom:22px}
+.sig-grid{min-height:520px}
+.rl-h{font-size:24px;margin:34px 0 12px}
+.rlist2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.rli{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.rli:hover{border-color:var(--ink)}
+.rli .lvl{align-self:flex-start;font-size:12px;padding:2px 10px;margin:0}
+.rli b{font-size:17px}
+.rli small{color:var(--muted)}
+.comm{background:var(--card);color:var(--ink)}
+.comm .head p{color:var(--muted);opacity:1}
+.comm .place{background:var(--bg)}
+.cols.short > div > .place:nth-of-type(n+4){display:none}
+.comm-more{margin-top:8px}
+#about .tip{margin-top:18px}
+#noon{order:-1;grid-column:1/-1}
+#noon .bd>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+#noon .bd>div>*{grid-column:1}
+#noon .bd>div>.thisweek{grid-column:2;grid-row:1/span 6;margin:0}
+@media (max-width:860px){#noon .bd>div{grid-template-columns:minmax(0,1fr)}#noon .bd>div>.thisweek{grid-column:1;grid-row:auto;margin:12px 0}}
 </style>
 <script data-goatcounter="https://peninsulacyclist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -436,12 +476,16 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <a href="#rides">Rides</a>
       <a href="#routes">Routes</a>
       <a href="#races">Races</a>
-      <a href="#community">Community</a>
-      <a href="guides/visiting.html">Visiting?</a>
-      <a href="#gear">Gear</a>
-      <a href="partners.html">Advertise</a>
+      <details class="navdd"><summary>Guides</summary><div class="dd">
+        <a href="guides/visiting.html">Visiting the Peninsula</a>
+        <a href="guides/classic-climbs.html">Classic climbs</a>
+        <a href="guides/cyclist-cafes.html">Cyclist cafés</a>
+        <a href="guides/bicycle-sunday.html">Bicycle Sunday</a>
+        <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a>
+        <a href="guides/gear.html">Gear guide</a>
+        <a href="#community">Shops, cafés &amp; clubs</a>
+      </div></details>
       <a href="#about">About</a>
-      <a href="#advertise" data-tip target="_blank" rel="noopener" hidden>☕ Coffee</a>
     </nav>
   </div>
 </header>
@@ -465,31 +509,18 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <div class="wx" id="wx">
         <div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/91,89/forecast/hourly"><h3>Flats</h3><div class="where">Palo Alto · Foothill Expwy</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div><div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/87,87/forecast/hourly"><h3>Hills</h3><div class="where">Skyline · Woodside hills</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div><div class="wx-card" data-wx="https://api.weather.gov/gridpoints/MTR/82,85/forecast/hourly"><h3>Coast</h3><div class="where">Pescadero · Hwy 1</div><div class="t">–</div><div class="d">Loading forecast…</div><div class="m"></div></div>
       </div>
+      <div class="tc-next">
+        <a id="un-noon" href="#noon"><span>Next Noon long route</span><strong id="un-noon-route">Posted each week</strong><em id="un-noon-meta"></em></a>
+        <a id="un-race" href="#races"><span>Next race</span><strong id="un-race-name">2027 calendar</strong><em id="un-race-meta"></em></a>
+        <b id="un-sun" hidden></b>
+      </div>
       <p class="wx-foot"><span id="sunset"></span> Forecasts from the <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">National Weather Service</a>. New to group rides? Read the <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>.</p>
     </aside>
   </div>
   <p class="credit">Hwy 84 near La Honda · Photo: BrennodAloisi, <a href="https://commons.wikimedia.org/wiki/File:Highway_84_between_San_Gregorio_and_La_Honda_-_September_2013.png" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
 </section>
 
-<section class="upnext" aria-label="Up next">
-  <div class="in un-grid">
-    <a class="un un-noon" id="un-noon" href="#noon">
-      <span class="un-k">Next Noon Ride long route</span>
-      <strong id="un-noon-route">Posted each week</strong>
-      <span class="un-m" id="un-noon-meta">Tuesday and Thursday routes appear here as soon as they're announced.</span>
-    </a>
-    <a class="un un-race" id="un-race" href="#races">
-      <span class="un-k">Next race</span>
-      <strong id="un-race-name">2027 race calendar</strong>
-      <span class="un-m" id="un-race-meta">Road races, crits and time trials across Northern California.</span>
-    </a>
-    <a class="un un-sun" href="#today">
-      <span class="un-k">Daylight</span>
-      <strong id="un-sun">Sunset</strong>
-      <span class="un-m">Bring lights after dark. Fog rolls in fast on Skyline.</span>
-    </a>
-  </div>
-</section>
+
 
 
 
@@ -498,7 +529,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
   <div class="in">
     <div class="head">
       <h2>Ride with locals</h2>
-      <p>Long-running local drop rides and social spins, led by neighborhood clubs and shops from Sunnyvale to San Francisco. New to group rides? Start with our <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>. Visiting from out of town? <a href="guides/visiting.html">Start here</a>. Know a ride we're missing? <a href="suggest.html">Tell us</a>.</p>
+      <p>Long-running local drop rides and social spins from Sunnyvale to San Francisco. New to group rides? Start with our <a href="guides/group-ride-etiquette.html">etiquette &amp; safety guide</a>. Visiting from out of town? <a href="guides/visiting.html">Start here</a>. Know a ride we're missing? <a href="suggest.html">Tell us</a>.</p>
     </div>
 
     <form class="finder" id="finder" aria-label="Find a ride" onsubmit="return false">
@@ -511,14 +542,15 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
 
     <div class="week" aria-label="Weekly group ride calendar">
       <div class="day"><b>Mon</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
-      <div class="day"><b>Tue</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" id="chip-tue" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-egan" href="#egan">Egan Ride<span>6:00 PM (DST)</span></a><a class="chip c-penvelo" href="#penvelo">Pen Velo<span>6:00 PM (DST)</span></a></div>
-      <div class="day"><b>Wed</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-valley" href="#valley">Valley Ride<span>6:00 PM (DST)</span></a></div>
-      <div class="day"><b>Thu</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" id="chip-thu" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-penvelo" href="#penvelo">Pen Velo<span>6:00 PM (DST)</span></a></div>
+      <div class="day"><b>Tue</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" id="chip-tue" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-egan dst" href="#egan">Egan Ride<span>6:00 PM (DST)</span></a><a class="chip c-penvelo dst" href="#penvelo">Pen Velo<span>6:00 PM (DST)</span></a></div>
+      <div class="day"><b>Wed</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-valley dst" href="#valley">Valley Ride<span>6:00 PM (DST)</span></a></div>
+      <div class="day"><b>Thu</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" id="chip-thu" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-penvelo dst" href="#penvelo">Pen Velo<span>6:00 PM (DST)</span></a></div>
       <div class="day"><b>Fri</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
       <div class="day"><b>Sat</b><a class="chip c-penvelo" href="#penvelo">Pen Velo<span>8:15 AM</span></a><a class="chip c-spectrum" href="#spectrum">Spectrum Ride<span>9:00 AM</span></a><a class="chip c-roasters" href="#roasters">Roasters Ride<span>9:00 AM · Marin</span></a></div>
       <div class="day"><b>Sun</b><a class="chip c-penvelo" href="#penvelo">Pen Velo<span>8:00 AM</span></a></div>
     </div>
 
+    <p class="dst-note" id="dst-note" hidden>Evening rides (Egan, Valley, Pen Velo Tue/Thu) return when daylight saving time starts in March.</p>
     <div class="rides">
       <article class="ride" id="morning">
         <div class="top c-morning">Tue &amp; Thu · 6:10 AM <em>Hard</em></div>
@@ -530,7 +562,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
         </div>
       </article>
 
-      <article class="ride" id="valley">
+      <article class="ride dst" id="valley">
         <div class="top c-valley">Wed · 6:00 PM (DST) <em>Hard</em></div>
         <div class="bd">
           <h3>The Valley Ride</h3>
@@ -550,9 +582,9 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
         </div>
       </article>
 
-      <article class="ride wide" id="noon">
+      <article class="ride" id="noon">
         <div class="top c-noon">Weekdays · 12:00 PM <em>Moderate–hard</em></div>
-        <div class="bd noon">
+        <div class="bd">
           <div>
             <h3>The Noon Ride</h3>
             <p class="where">Page Mill &amp; Old Page Mill Rd, Palo Alto</p>
@@ -565,17 +597,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
             <button type="button" class="calbtn" data-ride="noon" data-ics="cal/rides/noon.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Noon+Ride&amp;dates=20261228T120000%2F20261228T140000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO%2CTU%2CWE%2CTH%2CFR&amp;location=Page+Mill+Rd+%26+Old+Page+Mill+Rd%2C+Palo+Alto%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fnoon-ride.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
             <p class="noon-tip" data-tip-wrap hidden>Ride the Noon Ride often? These weekly routes are kept up to date for free. <a href="#advertise" data-tip target="_blank" rel="noopener">☕ Buy us a coffee</a></p>
           </div>
-          <div class="bars" aria-label="Noon Ride route options by distance">
-            <div class="br" data-route="Corte Madera"><div><a href="https://www.strava.com/routes/13893676" target="_blank" rel="noopener">Corte Madera</a><small>~1,642 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893676/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:71.5%">27.4 mi</div></div></div>
-            <div class="br" data-route="3 Hills"><div><a href="https://www.strava.com/routes/13893735" target="_blank" rel="noopener">3 Hills</a><small>~1,596 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893735/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:70.8%">27.1 mi</div></div></div>
-            <div class="br" data-route="Reverse Double Alpine"><div><a href="https://www.strava.com/routes/13893751" target="_blank" rel="noopener">Reverse Double Alpine</a><small>~1,665 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893751/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:74.7%">28.6 mi</div></div></div>
-            <div class="br" data-route="Stung Twice"><div><a href="https://www.strava.com/routes/3362203452712010852" target="_blank" rel="noopener">Stung Twice</a><small>~1,808 ft gain · Tuesdays · <a class="gpx" href="https://www.strava.com/routes/3362203452712010852/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:80.7%">30.9 mi</div></div></div>
-            <div class="br" data-route="Double Sandhill"><div><a href="https://www.strava.com/routes/13902797" target="_blank" rel="noopener">Double Sandhill</a><small>~1,913 ft gain · <a class="gpx" href="https://www.strava.com/routes/13902797/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:80.7%">30.9 mi</div></div></div>
-            <div class="br" data-route="Godetia and Cañada"><div><a href="https://www.strava.com/routes/2820334954909347952" target="_blank" rel="noopener">Godetia and Cañada</a><small>~1,877 ft gain · <a class="gpx" href="https://www.strava.com/routes/2820334954909347952/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:84.6%">32.4 mi</div></div></div>
-            <div class="br" data-route="Cañada and 92"><div><a href="https://www.strava.com/routes/13893686" target="_blank" rel="noopener">Cañada and 92</a><small>~2,109 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893686/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:89.6%">34.3 mi</div></div></div>
-            <div class="br" data-route="The Long Route"><div><a href="https://www.strava.com/routes/13893712" target="_blank" rel="noopener">The Long Route</a><small>~1,895 ft gain · <a class="gpx" href="https://www.strava.com/routes/13893712/export_gpx" title="Download GPX from Strava (requires Strava login)">GPX</a></small></div><div class="t"><div class="f" style="width:100%">38.3 mi</div></div></div>
           </div>
-        </div>
       </article>
 
       <article class="ride" id="egan">
@@ -620,15 +642,15 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
   </aside>
 </div>
 
-<section class="quote" aria-label="Quote">
-  <div class="in"><p>“Every rider on the Peninsula knows their Old La Honda time.”</p><a href="https://www.strava.com/segments/8109834" target="_blank" rel="noopener">What's yours? See the leaderboard →</a></div>
-</section>
 
-<section class="band sig" id="signature">
+
+
+
+<section class="band" id="routes">
   <div class="in">
     <div class="head">
-      <h2>Three rides that define the Peninsula</h2>
-      <p>Redwood switchbacks, the open coast and the classic Stanford loop.</p>
+      <h2>Climbs and loops</h2>
+      <p>From easy bay-flat spins to the region's defining hill-country epics. Compare the <a href="guides/classic-climbs.html">classic climbs</a>, or go car-free on <a href="guides/bicycle-sunday.html">Bicycle Sunday</a>.</p>
     </div>
     <div class="sig-grid">
       <a class="sig-card big" href="routes/old-la-honda.html">
@@ -649,98 +671,8 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
         <div class="sig-txt"><span class="lvl easy">Easy</span><h3>Stanford Dish &amp; Foothill</h3><p>A friendly 12–15 mi loop. A good warm-up or first group-ride route.</p><span class="go">Route guide →</span></div>
       </a>
     </div>
-  </div>
-</section>
-
-<section class="band routes" id="routes">
-  <div class="in">
-    <div class="head">
-      <h2>All climbs and loops</h2>
-      <p>From easy bay-flat spins to the region's defining hill-country epics. Compare the <a href="guides/classic-climbs.html">classic climbs</a>, or go car-free on <a href="guides/bicycle-sunday.html">Bicycle Sunday</a>.</p>
-    </div>
-    <div class="filters" id="route-filters">
-      <button class="on" data-f="all">All 8</button>
-      <button data-f="easy">Easy</button>
-      <button data-f="intermediate">Intermediate</button>
-      <button data-f="epic">Epic</button>
-    </div>
-    <div class="rgrid" id="route-grid">
-      <article class="route" data-cat="intermediate">
-        <span class="lvl intermediate">Intermediate</span>
-        <h3>Old La Honda Road</h3>
-        <div class="stat">~7 mi round trip</div>
-        <p>Redwood-shaded switchbacks up from Portola Road to Skyline Blvd. Every rider on the Peninsula knows their OLH time. Loop back via Skyline and Sand Hill Road for a satisfying half-day out.</p>
-        <div class="climb">Climb: Old La Honda Rd
-          <div class="seg"><span>3.1 mi · 1,275 ft · 7.8% avg</span><a href="https://www.strava.com/segments/8109834" target="_blank" rel="noopener">Strava leaderboard</a></div>
-        </div>
-        <a class="guide" href="routes/old-la-honda.html">Full route guide →</a>
-      </article>
-      <article class="route" data-cat="epic">
-        <span class="lvl epic">Epic</span>
-        <h3>Kings Mountain Loop</h3>
-        <div class="stat">~36 mi · ~2,800 ft</div>
-        <p>Steady switchbacks through redwood forest up Kings Mountain Road, connecting to rolling, low-traffic Cañada Road for the return. A staple long day for Peninsula climbers.</p>
-        <div class="climb">Climb: Kings Mountain Rd
-          <div class="seg"><span>3.9 mi · 1,478 ft · 7.3% avg</span><a href="https://www.strava.com/segments/34372127" target="_blank" rel="noopener">Strava leaderboard</a></div>
-        </div>
-        <a class="guide" href="routes/kings-mountain-loop.html">Full route guide →</a>
-      </article>
-      <article class="route" data-cat="intermediate">
-        <span class="lvl intermediate">Intermediate</span>
-        <h3>Los Altos Hills Tour</h3>
-        <div class="stat soft">~18-turn loop</div>
-        <p>Starts near Palo Alto Bicycles, winds past Stanford through the hillside roads of Welch, Chapin, and Arastradero, then climbs Sand Hill Road before returning via Palm Drive.</p>
-        <div class="climb">Climbs: Arastradero / Sand Hill Rd
-          <div class="seg"><span>Arastradero: 1.5 mi · 207 ft · 2.7% avg</span><a href="https://www.strava.com/segments/36283474" target="_blank" rel="noopener">Strava leaderboard</a></div>
-          <div class="seg"><span>Sand Hill: 3.4 mi · 275 ft · 1.4% avg</span><a href="https://www.strava.com/segments/858108" target="_blank" rel="noopener">Strava leaderboard</a></div>
-        </div>
-        <a class="guide" href="routes/los-altos-hills-tour.html">Full route guide →</a>
-      </article>
-      <article class="route" data-cat="easy">
-        <span class="lvl easy">Easy</span>
-        <h3>The Loop</h3>
-        <div class="stat">~23 mi · ~1,170 ft</div>
-        <p>A moderate bay-flats-to-foothills loop that's popular for weekday recovery spins and newer riders building endurance without heavy climbing.</p>
-        <div class="climb">Rolling terrain</div>
-        <a class="guide" href="routes/the-loop.html">Full route guide →</a>
-      </article>
-      <article class="route" data-cat="epic">
-        <span class="lvl epic">Epic</span>
-        <h3>Coast Loop (Tunitas / Hwy 1)</h3>
-        <div class="stat soft">Big day · coastal + mountain</div>
-        <p>Sand Hill Road out to Old La Honda, over Skyline, and down Tunitas Creek Road to the coast on Highway 1. A bucket-list Peninsula route with ocean views and a hard climb home.</p>
-        <div class="climb">Climb: Tunitas Creek Rd
-          <div class="seg"><span>6.9 mi · 1,852 ft · 5.1% avg</span><a href="https://www.strava.com/segments/20974950" target="_blank" rel="noopener">Strava leaderboard</a></div>
-        </div>
-        <a class="guide" href="routes/coast-loop-tunitas-creek.html">Full route guide →</a>
-      </article>
-      <article class="route" data-cat="epic">
-        <span class="lvl epic">Epic</span>
-        <h3>Big Coast Loop</h3>
-        <div class="stat soft">Extended coastal epic</div>
-        <p>The Coast Loop's bigger sibling extends south along Highway 1 to Pescadero Road before turning back inland over another mountain pass. For riders chasing a full-day adventure.</p>
-        <div class="climb">Climb: Pescadero Rd + Kings Mtn</div>
-        <a class="guide" href="routes/big-coast-loop.html">Full route guide →</a>
-      </article>
-      <article class="route" data-cat="intermediate">
-        <span class="lvl intermediate">Intermediate</span>
-        <h3>Skyline &amp; Old La Honda Short Loop</h3>
-        <div class="stat soft">Shorter half-day loop</div>
-        <p>A compact version of the classic climb: Old La Honda up to Skyline Boulevard, then home via Portola Road and Sand Hill Road. Great when time's short but you still want the climb.</p>
-        <div class="climb">Climb: Old La Honda Rd
-          <div class="seg"><span>3.1 mi · 1,275 ft · 7.8% avg</span><a href="https://www.strava.com/segments/8109834" target="_blank" rel="noopener">Strava leaderboard</a></div>
-        </div>
-        <a class="guide" href="routes/skyline-old-la-honda-short-loop.html">Full route guide →</a>
-      </article>
-      <article class="route" data-cat="easy">
-        <span class="lvl easy">Easy</span>
-        <h3>Stanford Dish &amp; Foothill Flats</h3>
-        <div class="stat">~12–15 mi</div>
-        <p>A friendly loop through Stanford's foothills and around the Dish area, connecting to flat stretches of Foothill Expressway. A good warm-up or newcomer-friendly route.</p>
-        <div class="climb">Gentle rollers</div>
-        <a class="guide" href="routes/stanford-dish-foothill-flats.html">Full route guide →</a>
-      </article>
-    </div>
+    <h3 class="rl-h">All 8 route guides</h3>
+    <div class="rlist2"><a class="rli" href="routes/old-la-honda.html"><span class="lvl intermediate">Intermediate</span><b>Old La Honda Road</b><small>~7 mi round trip</small></a><a class="rli" href="routes/kings-mountain-loop.html"><span class="lvl epic">Epic</span><b>Kings Mountain Loop</b><small>~36 mi · ~2,800 ft</small></a><a class="rli" href="routes/los-altos-hills-tour.html"><span class="lvl intermediate">Intermediate</span><b>Los Altos Hills Tour</b><small>~18-turn loop</small></a><a class="rli" href="routes/the-loop.html"><span class="lvl easy">Easy</span><b>The Loop</b><small>~23 mi · ~1,170 ft</small></a><a class="rli" href="routes/coast-loop-tunitas-creek.html"><span class="lvl epic">Epic</span><b>Coast Loop (Tunitas / Hwy 1)</b><small>Big day · coastal + mountain</small></a><a class="rli" href="routes/big-coast-loop.html"><span class="lvl epic">Epic</span><b>Big Coast Loop</b><small>Extended coastal epic</small></a><a class="rli" href="routes/skyline-old-la-honda-short-loop.html"><span class="lvl intermediate">Intermediate</span><b>Skyline &amp; Old La Honda Short Loop</b><small>Shorter half-day loop</small></a><a class="rli" href="routes/stanford-dish-foothill-flats.html"><span class="lvl easy">Easy</span><b>Stanford Dish &amp; Foothill Flats</b><small>~12–15 mi</small></a></div>
   </div>
 </section>
 
@@ -748,7 +680,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
   <div class="in">
     <div class="head">
       <h2>2027 races</h2>
-      <p>Upcoming USA Cycling road races, criteriums, circuit races and time trials in Northern California.</p>
+      <p>Road races, crits and time trials in Northern California.</p>
     </div>
     <div class="filters" id="race-filters">
       <button class="on" data-f="all">All races</button>
@@ -838,13 +770,8 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <h2>Shops, cafés and clubs</h2>
       <p>The places that keep Peninsula riders rolling, fed, and fast.</p>
     </div>
-    <div class="filters" id="comm-filters">
-      <button class="on" data-f="all">All</button>
-      <button data-f="shops">Shops</button>
-      <button data-f="cafes">Cafés</button>
-      <button data-f="clubs">Clubs &amp; training</button>
-    </div>
-    <div class="cols" id="comm-grid">
+    
+    <div class="cols short" id="comm-grid">
       <div data-cat="shops">
         <h3>Shops</h3>
         <div class="place"><h4>Palo Alto Bicycles</h4><div class="loc">Palo Alto</div><p>Longtime local shop and unofficial hub for regional route info and group ride news.</p><div class="plinks"><a href="https://www.paloaltobicycles.com/" target="_blank" rel="noopener">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Palo+Alto+Bicycles%2C+Palo+Alto%2C+CA" target="_blank" rel="noopener">Directions</a></div></div>
@@ -874,50 +801,11 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
         <div class="place"><h4>Stanford Cycling</h4><div class="loc">Stanford</div><p>Publishes local route guides and hosts training rides open to the broader community.</p></div>
       </div>
     </div>
+    <button class="btn o comm-more" type="button" onclick="document.getElementById('comm-grid').classList.remove('short');this.remove()">Show all shops, cafés and clubs</button>
   </div>
 </section>
 
-<section class="band" id="gear">
-  <div class="in">
-    <div class="head">
-      <h2>Ride essentials</h2>
-      <p>What to bring for Peninsula conditions: fog on Skyline, dark redwood climbs, and long stretches between refills on the coast. <a href="guides/gear.html">Full gear guide →</a></p>
-    </div>
-    <div class="gear">
-      <article class="item">
-        <h3>Front and rear lights</h3>
-        <p>Fog rolls over Skyline quickly, and the redwood stretches of Old La Honda and Kings Mountain stay dim even at midday. Daytime-bright lights help drivers see you.</p>
-        <a class="gear-link" data-q="bike front and rear light set daytime" href="https://www.amazon.com/s?k=bike+front+and+rear+light+set+daytime" target="_blank" rel="sponsored noopener">Shop options</a>
-      </article>
-      <article class="item">
-        <h3>Packable wind vest</h3>
-        <p>Skyline and the coast are often much colder and damper than the valley floor. A vest in your pocket makes long descents bearable.</p>
-        <a class="gear-link" data-q="packable cycling wind vest" href="https://www.amazon.com/s?k=packable+cycling+wind+vest" target="_blank" rel="sponsored noopener">Shop options</a>
-      </article>
-      <article class="item">
-        <h3>Arm and knee warmers</h3>
-        <p>The Morning Ride rolls at 6:10 AM. Warmers let you start warm and strip down as the sun climbs.</p>
-        <a class="gear-link" data-q="cycling arm warmers" href="https://www.amazon.com/s?k=cycling+arm+warmers" target="_blank" rel="sponsored noopener">Shop options</a>
-      </article>
-      <article class="item">
-        <h3>Flat repair kit</h3>
-        <p>Spare tube, tire levers and a CO2 inflator or mini pump. Some climbs and coast roads have no cell signal and no shop nearby.</p>
-        <a class="gear-link" data-q="bike saddle bag repair kit tube levers co2" href="https://www.amazon.com/s?k=bike+saddle+bag+repair+kit+tube+levers+co2" target="_blank" rel="sponsored noopener">Shop options</a>
-      </article>
-      <article class="item">
-        <h3>Two bottles and cages</h3>
-        <p>Refill stops are few on the big coast loops. Carry two bottles, and top up where you can, like the La Honda Store.</p>
-        <a class="gear-link" data-q="bike water bottle cage set" href="https://www.amazon.com/s?k=bike+water+bottle+cage+set" target="_blank" rel="sponsored noopener">Shop options</a>
-      </article>
-      <article class="item">
-        <h3>GPS bike computer</h3>
-        <p>Load a route and stop guessing at turns on the Los Altos Hills Tour or the Big Coast Loop.</p>
-        <a class="gear-link" data-q="gps bike computer navigation" href="https://www.amazon.com/s?k=gps+bike+computer+navigation" target="_blank" rel="sponsored noopener">Shop options</a>
-      </article>
-    </div>
-    <p class="disclose">Some links on this page are affiliate links. If you buy through them, Peninsula Cyclist may earn a small commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases.</p>
-  </div>
-</section>
+
 
 <div class="adband">
   <aside class="ad" data-slot="community" aria-label="Advertisement">
@@ -928,54 +816,7 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
   </aside>
 </div>
 
-<section class="band adv" id="advertise">
-  <div class="in">
-    <div class="head">
-      <h2>Advertise with Peninsula Cyclist</h2>
-      <p>Put your shop, café, club or event in front of road riders who live and train on the Peninsula.</p>
-    </div>
-    <div class="packs">
-      <article class="pack">
-        <h3>Ride sponsor</h3>
-        <div class="price" data-price="sponsor">Rates on request</div>
-        <ul>
-          <li>"Presented by" credit on one weekly group ride</li>
-          <li>Your logo and link on that ride's card</li>
-          <li>Mention in the weekly calendar</li>
-        </ul>
-        <a class="btn" href="partners.html#packages">See details</a>
-      </article>
-      <article class="pack">
-        <h3>Featured listing</h3>
-        <div class="price" data-price="featured">Rates on request</div>
-        <ul>
-          <li>Highlighted card with a Featured badge in Shops, cafés and clubs</li>
-          <li>Listed first in your category</li>
-          <li>Link to your website or booking page</li>
-        </ul>
-        <a class="btn" href="partners.html#packages">See details</a>
-      </article>
-      <article class="pack">
-        <h3>Site banner</h3>
-        <div class="price" data-price="banner">Rates on request</div>
-        <ul>
-          <li>Your banner in the Sponsored spaces across the site</li>
-          <li>Great for events, sales, new shops and brands</li>
-          <li>Monthly or for a single event</li>
-        </ul>
-        <a class="btn" href="partners.html#packages">See details</a>
-      </article>
-    </div>
-    <div class="reach">
-      <span>New sponsors get their first month free. All sponsored content is clearly labeled. <a class="mk" href="partners.html">See partner options</a> · <a class="mk" href="media-kit.html">Media kit</a></span>
-      <a class="btn" href="partners.html#contact">Become a partner</a>
-    </div>
-    <div class="tip" id="tip" hidden>
-      <p>Ride these routes often? Help keep Peninsula Cyclist free.</p>
-      <a class="btn" id="tip-link" data-tip href="#advertise" target="_blank" rel="noopener">Buy us a coffee</a>
-    </div>
-  </div>
-</section>
+
 
 <section class="band news" id="newsletter" hidden>
   <div class="in news-in">
@@ -998,7 +839,11 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <div class="head" style="margin-bottom:18px"><h2>About Peninsula Cyclist</h2></div>
       <p>Peninsula Cyclist is a home base for road riders across the SF Peninsula and South Bay, from the flats of Foothill Expressway to the redwood switchbacks of Old La Honda and Kings Mountain.</p>
       <p>We collect the group rides locals actually show up to, the climbs worth the effort, and the shops and cafés that hold the community together. No account required: just find a ride and go.</p>
-      <a href="#rides" class="btn p">Get started</a>
+      <a href="#rides" class="btn p">Get started</a> <a href="partners.html" class="btn o">Advertise with us</a>
+      <div class="tip" id="tip" hidden>
+      <p>Ride these routes often? Help keep Peninsula Cyclist free.</p>
+      <a class="btn" id="tip-link" data-tip href="#advertise" target="_blank" rel="noopener">Buy us a coffee</a>
+    </div>
     </div>
     <div class="figs">
       <div class="fig"><b>7</b><span>Weekly group rides</span></div>
@@ -1020,14 +865,21 @@ header{background:color-mix(in srgb,var(--bg) 86%,transparent)}
       <a href="#rides">Group rides</a>
       <a href="#routes">Routes</a>
       <a href="#races">Races</a>
-      <a href="#community">Community</a>
+      <a href="#community">Shops &amp; cafés</a>
+      <a href="guides/gear.html">Gear</a>
       <a href="partners.html">Advertise</a>
       <a href="#about">About</a>
+      <a href="#advertise" data-tip target="_blank" rel="noopener" hidden>☕ Coffee</a>
     </nav>
     <small>Built for riders on the SF Peninsula &amp; South Bay · <a href="guides/group-ride-etiquette.html">Etiquette &amp; safety</a> · <a href="guides/visiting.html">Visiting? Start here</a> · <a href="guides/classic-climbs.html">Classic climbs</a> · <a href="guides/cyclist-cafes.html">Cyclist cafés</a> · <a href="guides/bicycle-sunday.html">Bicycle Sunday</a> · <a href="guides/gear.html">Gear guide</a> · <a href="partners.html">Partners</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="suggest.html">Suggest a ride or fix</a> · <a href="media-kit.html">Media kit</a> · Photos: BrennodAloisi, RealChrisCain, King of Hearts (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a data-mail="Hello" href="#advertise">Contact</a></small>
   </div>
 </footer>
 
+<script>
+{ const dst = /PDT/.test(new Date().toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'short' }));
+  if (!dst) { document.body.classList.add('offseason'); const n = document.getElementById('dst-note'); if (n) n.hidden = false; } }
+document.addEventListener('click', e => { const d = document.querySelector('.navdd'); if (d && d.open && !d.contains(e.target)) d.open = false; });
+</script>
 <script src="js/sponsors.js"></script>
 <script>
 /* ===== Noon Ride: this week's Tuesday & Thursday routes =====
@@ -1191,9 +1043,9 @@ const MONEY = {
     const btns = document.querySelectorAll('#race-filters button');
     const show = f => {
       let any = false;
-      let k = 0; const lim = list.classList.contains('open') ? 1e9 : 6;
+      let k = 0; const lim = list.classList.contains('open') ? 1e9 : 3;
       list.querySelectorAll('.race').forEach(r => { let on = f === 'all' || r.dataset.near === '1'; if (on) { k++; if (k > lim) on = false; } r.parentElement.classList.toggle('hidden', !on); any = any || on; });
-      document.getElementById('race-more').hidden = k <= 6 || list.classList.contains('open');
+      document.getElementById('race-more').hidden = k <= 3 || list.classList.contains('open');
       list.querySelectorAll('.rmonth[data-month]').forEach(h => h.classList.toggle('hidden', !list.querySelector('.rwrap:not(.hidden) > .race[data-month="' + h.dataset.month + '"]')));
       document.getElementById('race-empty').hidden = any;
     };
