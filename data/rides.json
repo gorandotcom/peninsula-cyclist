@@ -1,0 +1,301 @@
+{
+ "_about": "Weekly group rides shown on the home page. Edit here, then run render_home.py and mkcal.py.",
+ "rides": [
+  {
+   "id": "morning",
+   "name": "The Morning Ride",
+   "color": "morning",
+   "schedule": "Tue & Thu · 6:10 AM",
+   "pace": "Hard",
+   "where": "Starbucks, Downtown Los Altos / Sand Hill Rd & Pasteur Dr, Palo Alto",
+   "city": "Los Altos",
+   "state": "CA",
+   "description_html": "Fast-paced regroup ride climbing Sand Hill Rd toward I-280, with sprints and a Page Mill climb before descending through Los Altos Hills.",
+   "page": "/#morning",
+   "calendar_name": "The Morning Ride",
+   "calendar": [
+    {
+     "label": "The Morning Ride",
+     "days": [
+      "TU",
+      "TH"
+     ],
+     "start": "06:10",
+     "minutes": 120,
+     "location": "Starbucks, Downtown Los Altos, CA"
+    }
+   ],
+   "chips": [
+    {
+     "day": "Tue",
+     "label": "Morning Ride",
+     "start": "06:10"
+    },
+    {
+     "day": "Thu",
+     "label": "Morning Ride",
+     "start": "06:10"
+    }
+   ]
+  },
+  {
+   "id": "valley",
+   "name": "The Valley Ride",
+   "color": "valley",
+   "schedule": "Wed · 6:00 PM (DST)",
+   "pace": "Hard",
+   "evening_dst": true,
+   "where": "Peet's Coffee, Los Altos",
+   "city": "Los Altos",
+   "state": "CA",
+   "description_html": "A hammer-fest through Woodside and Portola Valley with sprints at the town line, a climb up to Huddart Park, and finishing efforts on Sand Hill and Page Mill.",
+   "page": "/#valley",
+   "calendar_name": "The Valley Ride",
+   "calendar": [
+    {
+     "label": "The Valley Ride",
+     "days": [
+      "WE"
+     ],
+     "start": "18:00",
+     "minutes": 120,
+     "location": "Peet's Coffee, Los Altos, CA",
+     "first": "2027-03-17",
+     "until": "2027-11-03"
+    }
+   ],
+   "chips": [
+    {
+     "day": "Wed",
+     "label": "Valley Ride",
+     "start": "18:00",
+     "dst": true
+    }
+   ]
+  },
+  {
+   "id": "spectrum",
+   "name": "The Spectrum Ride",
+   "color": "spectrum",
+   "schedule": "Saturdays · 9:00 AM",
+   "pace": "Hard",
+   "where": "Hollenbeck & Homestead, Sunnyvale",
+   "city": "Sunnyvale",
+   "state": "CA",
+   "description_html": "A fast pack ride along Foothill Expressway to Page Mill and Arastradero. Demands sharp pack skills, and is known for a brisk pace and hard-fought sprints. <a href=\"rides/spectrum-ride.html\">Spectrum Ride guide, route and GPX →</a>",
+   "page": "/rides/spectrum-ride.html",
+   "calendar_name": "The Spectrum Ride",
+   "calendar": [
+    {
+     "label": "The Spectrum Ride",
+     "days": [
+      "SA"
+     ],
+     "start": "09:00",
+     "minutes": 120,
+     "location": "Hollenbeck Ave & Homestead Rd, Sunnyvale, CA"
+    }
+   ],
+   "chips": [
+    {
+     "day": "Sat",
+     "label": "Spectrum Ride",
+     "start": "09:00"
+    }
+   ]
+  },
+  {
+   "id": "noon",
+   "name": "The Noon Ride",
+   "color": "noon",
+   "schedule": "Weekdays · 12:00 PM",
+   "pace": "Moderate–hard",
+   "where": "Page Mill & Old Page Mill Rd, Palo Alto",
+   "city": "Palo Alto",
+   "state": "CA",
+   "description_html": "A brisk lunchtime loop back to Page Mill and Foothill, with longer options Tue–Thu and several sprint points along the way. The route varies by day. <a href=\"rides/noon-ride.html\">Noon Ride guide and all routes →</a>",
+   "page": "/rides/noon-ride.html",
+   "calendar_name": "The Noon Ride",
+   "calendar": [
+    {
+     "label": "The Noon Ride",
+     "days": [
+      "MO",
+      "TU",
+      "WE",
+      "TH",
+      "FR"
+     ],
+     "start": "12:00",
+     "minutes": 120,
+     "location": "Page Mill Rd & Old Page Mill Rd, Palo Alto, CA"
+    }
+   ],
+   "chips": [
+    {
+     "day": "Mon",
+     "label": "Noon Ride",
+     "start": "12:00"
+    },
+    {
+     "day": "Tue",
+     "label": "Noon Ride",
+     "start": "12:00",
+     "el_id": "chip-tue"
+    },
+    {
+     "day": "Wed",
+     "label": "Noon Ride",
+     "start": "12:00"
+    },
+    {
+     "day": "Thu",
+     "label": "Noon Ride",
+     "start": "12:00",
+     "el_id": "chip-thu"
+    },
+    {
+     "day": "Fri",
+     "label": "Noon Ride",
+     "start": "12:00"
+    }
+   ],
+   "layout": "noon"
+  },
+  {
+   "id": "egan",
+   "name": "The Egan Ride",
+   "color": "egan",
+   "schedule": "Tue · 6:00 PM (DST)",
+   "pace": "Climbing",
+   "where": "Los Altos Chamber of Commerce, downtown Los Altos · rolls 6:05 PM",
+   "city": "Los Altos",
+   "state": "CA",
+   "description_html": "A social but competitive hill-climbing ride: charge each climb, regroup at the top, then roll easy to the next one. A new route every week through Los Altos Hills, Portola Valley and Woodside, up to about 2,500 ft. If you can climb Old La Honda in around 25 minutes, you'll keep up. Runs Tuesdays during daylight saving time; off-season, a monthly Sunday ride at 9 AM from the same spot. <a href=\"rides/egan-ride.html\">Egan Ride guide →</a>",
+   "page": "/rides/egan-ride.html",
+   "calendar_name": "The Egan Ride",
+   "calendar": [
+    {
+     "label": "The Egan Ride",
+     "days": [
+      "TU"
+     ],
+     "start": "18:00",
+     "minutes": 120,
+     "location": "Los Altos Chamber of Commerce, Los Altos, CA",
+     "first": "2027-03-16",
+     "until": "2027-11-02"
+    }
+   ],
+   "chips": [
+    {
+     "day": "Tue",
+     "label": "Egan Ride",
+     "start": "18:00",
+     "dst": true
+    }
+   ]
+  },
+  {
+   "id": "penvelo",
+   "name": "Pen Velo Rides",
+   "color": "penvelo",
+   "schedule": "Sat 8:15 · Sun 8:00 · Tue & Thu 6:00 PM (DST)",
+   "pace": "Moderate–hard",
+   "where": "North end of Cañada Rd at Hwy 92, Belmont",
+   "city": "Belmont",
+   "state": "CA",
+   "description_html": "<b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Guests are welcome with a signed waiver. <a href=\"rides/pen-velo.html\">Pen Velo rides guide →</a>",
+   "page": "/rides/pen-velo.html",
+   "calendar_name": "Pen Velo rides",
+   "calendar": [
+    {
+     "label": "Pen Velo Saturday ride",
+     "days": [
+      "SA"
+     ],
+     "start": "08:15",
+     "minutes": 120,
+     "location": "Cañada Rd & Hwy 92, Belmont, CA"
+    },
+    {
+     "label": "Pen Velo Sunday ride",
+     "days": [
+      "SU"
+     ],
+     "start": "08:00",
+     "minutes": 120,
+     "location": "Cañada Rd & Hwy 92, Belmont, CA"
+    },
+    {
+     "label": "Pen Velo evening ride",
+     "days": [
+      "TU",
+      "TH"
+     ],
+     "start": "18:00",
+     "minutes": 120,
+     "location": "Cañada Rd & Hwy 92, Belmont, CA",
+     "first": "2027-03-16",
+     "until": "2027-09-16"
+    }
+   ],
+   "chips": [
+    {
+     "day": "Tue",
+     "label": "Pen Velo",
+     "start": "18:00",
+     "dst": true
+    },
+    {
+     "day": "Thu",
+     "label": "Pen Velo",
+     "start": "18:00",
+     "dst": true
+    },
+    {
+     "day": "Sat",
+     "label": "Pen Velo",
+     "start": "08:15"
+    },
+    {
+     "day": "Sun",
+     "label": "Pen Velo",
+     "start": "08:00"
+    }
+   ]
+  },
+  {
+   "id": "roasters",
+   "name": "Roasters Ride",
+   "color": "roasters",
+   "schedule": "Saturdays · 9:00 AM",
+   "pace": "Hard",
+   "where": "Java Hut, Fairfax (Marin) · also departs Golden Gate Bridge Plaza 8:10 AM",
+   "city": "Fairfax",
+   "state": "CA",
+   "description_html": "A road-race simulation over White's Hill and the Point Reyes / Olema rollers, worth the drive north for Peninsula riders chasing a bigger day out.",
+   "page": "/#roasters",
+   "calendar_name": "Roasters Ride",
+   "calendar": [
+    {
+     "label": "Roasters Ride",
+     "days": [
+      "SA"
+     ],
+     "start": "09:00",
+     "minutes": 120,
+     "location": "Java Hut, Fairfax, CA"
+    }
+   ],
+   "chips": [
+    {
+     "day": "Sat",
+     "label": "Roasters Ride",
+     "start": "09:00",
+     "note": "Marin"
+    }
+   ]
+  }
+ ]
+}

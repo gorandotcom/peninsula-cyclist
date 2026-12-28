@@ -540,6 +540,7 @@ body.offseason .dst{display:none}
       <p class="finder-out" id="finder-out" aria-live="polite"></p>
     </form>
 
+    <!-- data:week -->
     <div class="week" aria-label="Weekly group ride calendar">
       <div class="day"><b>Mon</b><a class="chip c-noon" href="#noon">Noon Ride<span>12:00 PM</span></a></div>
       <div class="day"><b>Tue</b><a class="chip c-morning" href="#morning">Morning Ride<span>6:10 AM</span></a><a class="chip c-noon" id="chip-tue" href="#noon">Noon Ride<span>12:00 PM</span></a><a class="chip c-egan dst" href="#egan">Egan Ride<span>6:00 PM (DST)</span></a><a class="chip c-penvelo dst" href="#penvelo">Pen Velo<span>6:00 PM (DST)</span></a></div>
@@ -549,9 +550,11 @@ body.offseason .dst{display:none}
       <div class="day"><b>Sat</b><a class="chip c-penvelo" href="#penvelo">Pen Velo<span>8:15 AM</span></a><a class="chip c-spectrum" href="#spectrum">Spectrum Ride<span>9:00 AM</span></a><a class="chip c-roasters" href="#roasters">Roasters Ride<span>9:00 AM · Marin</span></a></div>
       <div class="day"><b>Sun</b><a class="chip c-penvelo" href="#penvelo">Pen Velo<span>8:00 AM</span></a></div>
     </div>
+    <!-- /data:week -->
 
     <p class="dst-note" id="dst-note" hidden>Evening rides (Egan, Valley, Pen Velo Tue/Thu) return when daylight saving time starts in March.</p>
     <div class="rides">
+      <!-- data:rides -->
       <article class="ride" id="morning">
         <div class="top c-morning">Tue &amp; Thu · 6:10 AM <em>Hard</em></div>
         <div class="bd">
@@ -629,6 +632,7 @@ body.offseason .dst{display:none}
           <button type="button" class="calbtn" data-ride="roasters" data-ics="cal/rides/roasters.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Roasters+Ride&amp;dates=20270102T090000%2F20270102T110000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA&amp;location=Java+Hut%2C+Fairfax%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2F%23roasters&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
+      <!-- /data:rides -->
     </div>
   </div>
 </section>
@@ -688,6 +692,7 @@ body.offseason .dst{display:none}
       <button type="button" class="calbtn sub" data-ics="webcal://peninsulacyclist.com/cal/races.ics" data-ics-label="Apple / Outlook (subscribe)" data-g="[[&quot;Google Calendar (subscribe)&quot;,&quot;https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fpeninsulacyclist.com%2Fcal%2Fraces.ics&quot;],[&quot;Download all races (.ics)&quot;,&quot;cal/races.ics&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Subscribe to the race calendar</button>
     </div>
     <div class="rlist" id="race-list">
+      <!-- data:races -->
       <h3 class="rmonth" data-month="2027-01">January 2027</h3>
       <a class="race" href="https://ncnca.org/event/race-dynamics-academy/" target="_blank" rel="noopener" data-date="2027-01-17" data-near="1" data-month="2027-01">
         <span class="rdate"><b>17</b>Sun</span><span class="rbody"><strong>Race Dynamics Academy #1</strong><small>Criterium · Livermore, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Juniors</span><span class="rtag">Clinic</span></span></span></a>
@@ -757,6 +762,7 @@ body.offseason .dst{display:none}
         <span class="rdate"><b>6</b>Mon</span><span class="rbody"><strong>Il Giro di San Francisco</strong><small>Criterium · San Francisco, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Kids race</span></span></span></a>
       <a class="race" href="https://ncnca.org/event/oakland-grand-prix-6/" target="_blank" rel="noopener" data-date="2027-09-19" data-near="1" data-month="2027-09">
         <span class="rdate"><b>19</b>Sun</span><span class="rbody"><strong>Oakland Grand Prix</strong><small>Criterium · Oakland, CA</small><span class="rtags"><span class="rtag near">Bay Area</span><span class="rtag">Kids race</span></span></span></a>
+      <!-- /data:races -->
     </div>
     <button class="btn o more-races" id="race-more" type="button">Show all races</button>
     <p class="rnote" id="race-empty" hidden>No more races listed for this season. Check the <a href="https://ncnca.org/events/list/" target="_blank" rel="noopener">NCNCA calendar</a>.</p>

@@ -1,0 +1,398 @@
+{
+ "_about": "Races shown on the home page (from the NCNCA calendar). Edit here, then run render_home.py and mkcal.py.",
+ "races": [
+  {
+   "date": "2027-01-17",
+   "name": "Race Dynamics Academy #1",
+   "type": "Criterium",
+   "city": "Livermore",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Juniors",
+    "Clinic"
+   ],
+   "url": "https://ncnca.org/event/race-dynamics-academy/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-01-23",
+   "name": "Cal Aggie Criterium",
+   "type": "Criterium",
+   "city": "Sacramento",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/cal-aggie-criterium-2/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-01-24",
+   "name": "UC Davis Flatlands",
+   "type": "Circuit race",
+   "city": "Davis",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [],
+   "url": "https://ncnca.org/event/uc-davis-flatlands-circuit-3/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-01-31",
+   "name": "Race Dynamics Academy #2",
+   "type": "Criterium",
+   "city": "Livermore",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Juniors",
+    "Clinic"
+   ],
+   "url": "https://ncnca.org/event/race-dynamics-academy-2/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-02-13",
+   "name": "Cantua Creek Road Race",
+   "type": "Road race",
+   "city": "Coalinga",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/cantua-creek-road-race-7/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-02-21",
+   "name": "Copper Valley Circuit Race",
+   "type": "Circuit race",
+   "city": "Copperopolis",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/copper-valley-circuit-race-7/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-02-27",
+   "name": "Snelling Road Race",
+   "type": "Road race",
+   "city": "Snelling",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/snelling-road-race-6/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-03-13",
+   "name": "SGW Land Park Criterium",
+   "type": "Criterium",
+   "city": "Sacramento",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors",
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/sgw-land-park-criterium-4/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-03-14",
+   "name": "Bariani Road Race",
+   "type": "Road race",
+   "city": "Zamora",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/sgw-bariani-road-race-4/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-03-20",
+   "name": "Los Gatos Roofing Cat’s Hill Classic",
+   "type": "Criterium",
+   "city": "Los Gatos",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Juniors",
+    "Kids race",
+    "Hwy 17 Omnium"
+   ],
+   "url": "https://ncnca.org/event/los-gatos-roofing-cats-hill-classic/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-03-21",
+   "name": "Santa Cruz Classic Criterium",
+   "type": "Criterium",
+   "city": "Santa Cruz",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Kids race",
+    "Hwy 17 Omnium"
+   ],
+   "url": "https://ncnca.org/event/santa-cruz-classic-criterium-4/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-03-27",
+   "name": "Copperopolis Road Race",
+   "type": "Road race",
+   "city": "Milton",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/copperopolis-road-race-6/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-04-17",
+   "name": "Berkeley Hills Road Race",
+   "type": "Road race",
+   "city": "Orinda",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/berkeley-hills-road-race-7/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-04-18",
+   "name": "Berkeley Streets Criterium",
+   "type": "Criterium",
+   "city": "Berkeley",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Juniors",
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/berkeley-streets-criterium-3/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-04-30",
+   "name": "Golden State Race Series – Time Trial",
+   "type": "Time trial",
+   "city": "Rancho Cordova",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/golden-state-race-series-time-trial-4/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-05-01",
+   "name": "Golden State Race Series – Criterium",
+   "type": "Criterium",
+   "city": "Rancho Cordova",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors",
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/golden-state-race-series-criterium-4/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-05-02",
+   "name": "Golden State Race Series – Circuit",
+   "type": "Circuit race",
+   "city": "Rancho Cordova",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors",
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/golden-state-race-series-circuit-4/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-05-08",
+   "name": "Winchester Circuit Race",
+   "type": "Circuit race",
+   "city": "Meadow Vista",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/winchester-circuit-race-8/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-05-23",
+   "name": "Calaveras Time Trial",
+   "type": "Time trial",
+   "city": "Sunol",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/calaveras-time-trial/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-05-29",
+   "name": "Regalado Road Race",
+   "type": "Road race",
+   "city": "Oakdale",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/regalado-road-race-6/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-06-12",
+   "name": "Dash for Cash",
+   "type": "Criterium",
+   "city": "Pleasanton",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Juniors",
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/dash-for-cash-6/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-07-04",
+   "name": "Helen Pool 4th of July Criterium",
+   "type": "Criterium",
+   "city": "Davis",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors",
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/helen-pool-fourth-of-july-criterium-3/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-07-17",
+   "name": "Pescadero Coastal Classic Road Race",
+   "type": "Road race",
+   "city": "Pescadero",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [],
+   "url": "https://ncnca.org/event/avrt-pescadero-road-race-3/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-08-01",
+   "name": "Patterson Pass Road Race",
+   "type": "Road race",
+   "city": "Tracy",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [],
+   "url": "https://ncnca.org/event/patterson-pass-road-race-6/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-08-08",
+   "name": "Shea Center Criterium",
+   "type": "Criterium",
+   "city": "Livermore",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/shea-center-criterium-3/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-08-21",
+   "name": "Winters Criterium",
+   "type": "Criterium",
+   "city": "Winters",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [],
+   "url": "https://ncnca.org/event/winters-criterium-2/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-08-22",
+   "name": "Winters Road Race",
+   "type": "Road race",
+   "city": "Winters",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/winters-road-race-4/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-09-05",
+   "name": "Montage Wellness – Sand City Criterium",
+   "type": "Criterium",
+   "city": "Sand City",
+   "state": "CA",
+   "bay_area": false,
+   "tags": [
+    "Juniors"
+   ],
+   "url": "https://ncnca.org/event/montage-wellness-sand-city-criterium-3/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-09-06",
+   "name": "Il Giro di San Francisco",
+   "type": "Criterium",
+   "city": "San Francisco",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/il-giro-di-san-francisco/",
+   "source": "NCNCA"
+  },
+  {
+   "date": "2027-09-19",
+   "name": "Oakland Grand Prix",
+   "type": "Criterium",
+   "city": "Oakland",
+   "state": "CA",
+   "bay_area": true,
+   "tags": [
+    "Kids race"
+   ],
+   "url": "https://ncnca.org/event/oakland-grand-prix-6/",
+   "source": "NCNCA"
+  }
+ ]
+}
