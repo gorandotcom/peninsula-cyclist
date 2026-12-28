@@ -164,7 +164,9 @@
      "start": "12:00"
     }
    ],
-   "layout": "noon"
+   "layout": "noon",
+   "last_confirmed": "2026-12-28",
+   "confirm_source": "This week's Tue/Thu routes announced on the Noon Ride Strava club"
   },
   {
    "id": "egan",
