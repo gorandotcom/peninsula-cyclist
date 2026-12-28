@@ -139,6 +139,8 @@ nav a:hover{background:var(--card)}
 .c-egan{background:var(--forest)}
 .c-penvelo{background:#6d4bc4}
 .c-community{background:#475569}
+.sched-off{display:none}.offseason .sched-off{display:inline}.offseason .sched-on{display:none}
+.ride .rlinks a{font-weight:600}
 .c-roasters{background:none;border:1.5px dashed var(--muted);color:var(--ink)}
 .ride .top.c-roasters{color:var(--ink);border-width:0 0 1.5px}
 .ride .top.c-roasters em{background:var(--line)}
@@ -581,7 +583,8 @@ body.offseason .dst{display:none}
         <div class="bd">
           <h3>The Spectrum Ride</h3>
           <p class="where">Hollenbeck &amp; Homestead, Sunnyvale</p>
-          <p>A fast pack ride along Foothill Expressway to Page Mill and Arastradero. Demands sharp pack skills, and is known for a brisk pace and hard-fought sprints. <a href="rides/spectrum-ride.html">Spectrum Ride guide, route and GPX →</a></p>
+          <p class="where rlinks"><a href="rides/spectrum-ride.html">Spectrum Ride guide, route and GPX →</a></p>
+          <p>A fast pack ride along Foothill Expressway to Page Mill and Arastradero. Demands sharp pack skills, and is known for a brisk pace and hard-fought sprints.</p>
           <button type="button" class="calbtn" data-ride="spectrum" data-ics="cal/rides/spectrum.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Spectrum+Ride&amp;dates=20270102T090000%2F20270102T110000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA&amp;location=Hollenbeck+Ave+%26+Homestead+Rd%2C+Sunnyvale%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fspectrum-ride.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
@@ -605,11 +608,12 @@ body.offseason .dst{display:none}
       </article>
 
       <article class="ride" id="egan">
-        <div class="top c-egan">Tue · 6:00 PM (DST) <em>Climbing</em></div>
+        <div class="top c-egan"><span><span class="sched-on">Tue · 6:00 PM (DST)</span><span class="sched-off">Monthly Sunday · 9:00 AM</span></span> <em>Climbing</em></div>
         <div class="bd">
           <h3>The Egan Ride</h3>
           <p class="where">Los Altos Chamber of Commerce, downtown Los Altos · rolls 6:05 PM</p>
-          <p>A social but competitive hill-climbing ride: charge each climb, regroup at the top, then roll easy to the next one. A new route every week through Los Altos Hills, Portola Valley and Woodside, up to about 2,500 ft. If you can climb Old La Honda in around 25 minutes, you'll keep up. Runs Tuesdays during daylight saving time; off-season, a monthly Sunday ride at 9 AM from the same spot. <a href="rides/egan-ride.html">Egan Ride guide →</a></p>
+          <p class="where rlinks"><a href="rides/egan-ride.html">Egan Ride guide →</a></p>
+          <p>A social but competitive hill-climbing ride: charge each climb, regroup at the top, then roll easy to the next one. A new route every week through Los Altos Hills, Portola Valley and Woodside, up to about 2,500 ft. If you can climb Old La Honda in around 25 minutes, you'll keep up. Runs Tuesdays during daylight saving time; off-season, a monthly Sunday ride at 9 AM from the same spot.</p>
           <button type="button" class="calbtn" data-ride="egan" data-ics="cal/rides/egan.ics" data-g="[[&quot;Google Calendar&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Egan+Ride&amp;dates=20270316T180000%2F20270316T200000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU%3BUNTIL%3D20271102T235959Z&amp;location=Los+Altos+Chamber+of+Commerce%2C+Los+Altos%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fegan-ride.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>
@@ -619,7 +623,8 @@ body.offseason .dst{display:none}
         <div class="bd">
           <h3>Pen Velo Rides</h3>
           <p class="where">North end of Cañada Rd at Hwy 92, Belmont</p>
-          <p><b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Guests are welcome with a signed waiver. <a href="rides/pen-velo.html">Pen Velo rides guide →</a></p>
+          <p class="where rlinks"><a href="rides/pen-velo.html">Pen Velo rides guide →</a></p>
+          <p><b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Guests are welcome with a signed waiver.</p>
           <button type="button" class="calbtn" data-ride="penvelo" data-ics="cal/rides/penvelo.ics" data-g="[[&quot;Google: Saturday ride&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pen+Velo+Saturday+ride&amp;dates=20270102T081500%2F20270102T101500&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA&amp;location=Ca%C3%B1ada+Rd+%26+Hwy+92%2C+Belmont%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fpen-velo.html&quot;], [&quot;Google: Sunday ride&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pen+Velo+Sunday+ride&amp;dates=20270103T080000%2F20270103T100000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSU&amp;location=Ca%C3%B1ada+Rd+%26+Hwy+92%2C+Belmont%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fpen-velo.html&quot;], [&quot;Google: Evening ride&quot;, &quot;https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pen+Velo+evening+ride&amp;dates=20270316T180000%2F20270316T200000&amp;ctz=America%2FLos_Angeles&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU%2CTH%3BUNTIL%3D20270916T235959Z&amp;location=Ca%C3%B1ada+Rd+%26+Hwy+92%2C+Belmont%2C+CA&amp;details=Times+from+peninsulacyclist.com.+Rides+can+change+or+cancel%2C+so+check+before+you+go.+https%3A%2F%2Fpeninsulacyclist.com%2Frides%2Fpen-velo.html&quot;]]" aria-haspopup="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
         </div>
       </article>

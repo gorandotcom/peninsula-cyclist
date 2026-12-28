@@ -82,7 +82,7 @@
    "where": "Hollenbeck & Homestead, Sunnyvale",
    "city": "Sunnyvale",
    "state": "CA",
-   "description_html": "A fast pack ride along Foothill Expressway to Page Mill and Arastradero. Demands sharp pack skills, and is known for a brisk pace and hard-fought sprints. <a href=\"rides/spectrum-ride.html\">Spectrum Ride guide, route and GPX →</a>",
+   "description_html": "A fast pack ride along Foothill Expressway to Page Mill and Arastradero. Demands sharp pack skills, and is known for a brisk pace and hard-fought sprints.",
    "page": "/rides/spectrum-ride.html",
    "calendar_name": "The Spectrum Ride",
    "calendar": [
@@ -102,7 +102,11 @@
      "label": "Spectrum Ride",
      "start": "09:00"
     }
-   ]
+   ],
+   "guide": {
+    "href": "rides/spectrum-ride.html",
+    "text": "Spectrum Ride guide, route and GPX →"
+   }
   },
   {
    "id": "noon",
@@ -171,7 +175,7 @@
    "where": "Los Altos Chamber of Commerce, downtown Los Altos · rolls 6:05 PM",
    "city": "Los Altos",
    "state": "CA",
-   "description_html": "A social but competitive hill-climbing ride: charge each climb, regroup at the top, then roll easy to the next one. A new route every week through Los Altos Hills, Portola Valley and Woodside, up to about 2,500 ft. If you can climb Old La Honda in around 25 minutes, you'll keep up. Runs Tuesdays during daylight saving time; off-season, a monthly Sunday ride at 9 AM from the same spot. <a href=\"rides/egan-ride.html\">Egan Ride guide →</a>",
+   "description_html": "A social but competitive hill-climbing ride: charge each climb, regroup at the top, then roll easy to the next one. A new route every week through Los Altos Hills, Portola Valley and Woodside, up to about 2,500 ft. If you can climb Old La Honda in around 25 minutes, you'll keep up. Runs Tuesdays during daylight saving time; off-season, a monthly Sunday ride at 9 AM from the same spot.",
    "page": "/rides/egan-ride.html",
    "calendar_name": "The Egan Ride",
    "calendar": [
@@ -194,7 +198,12 @@
      "start": "18:00",
      "dst": true
     }
-   ]
+   ],
+   "guide": {
+    "href": "rides/egan-ride.html",
+    "text": "Egan Ride guide →"
+   },
+   "offseason_schedule": "Monthly Sunday · 9:00 AM"
   },
   {
    "id": "penvelo",
@@ -205,7 +214,7 @@
    "where": "North end of Cañada Rd at Hwy 92, Belmont",
    "city": "Belmont",
    "state": "CA",
-   "description_html": "<b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Guests are welcome with a signed waiver. <a href=\"rides/pen-velo.html\">Pen Velo rides guide →</a>",
+   "description_html": "<b>Weekends:</b> the A group (20–22 mph) rides the Portola Valley loop counter-clockwise; Saturday's B group (15–19 mph) leaves just after, usually with coffee at Peet's in Los Altos. On Sunday the A group leaves at 8:00 and the B group at 8:15 on a shorter route. <b>Tue &amp; Thu 6:00 PM</b>, March to mid-September: no-wait rides averaging 22–24 mph. Guests are welcome with a signed waiver.",
    "page": "/rides/pen-velo.html",
    "calendar_name": "Pen Velo rides",
    "calendar": [
@@ -263,7 +272,11 @@
      "label": "Pen Velo",
      "start": "08:00"
     }
-   ]
+   ],
+   "guide": {
+    "href": "rides/pen-velo.html",
+    "text": "Pen Velo rides guide →"
+   }
   },
   {
    "id": "roasters",
